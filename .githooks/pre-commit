@@ -1,0 +1,28 @@
+#!/bin/sh
+#
+# Git pre-commit hook (versionado): portão de qualidade do blog.
+#
+# Roda a mesma sequência do job de qualidade do CI (.github/workflows/ci.yml) em modo
+# VERIFICAÇÃO: não altera arquivos (para corrigir, `uv run ruff check --fix .` e
+# `uv run black .`). Aborta o commit se qualquer etapa falhar.
+#
+# ATIVAÇÃO (uma vez por clone):
+#     git config core.hooksPath .githooks
+#
+# Pré-requisito: ambiente sincronizado com `uv sync`.
+
+set -e
+
+echo "[pre-commit] ruff check..."
+uv run ruff check .
+
+echo "[pre-commit] black --check..."
+uv run black --check .
+
+echo "[pre-commit] mypy..."
+uv run mypy .
+
+echo "[pre-commit] pytest..."
+uv run pytest -q
+
+echo "[pre-commit] OK."
