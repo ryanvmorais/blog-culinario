@@ -1,6 +1,6 @@
 ![Blog Culinário: página inicial no desktop, com a busca e a receita mais nova, e a página de uma receita no celular](assets/blog-culinario-django-home-desktop-e-celular.webp)
 
-# 🍲 Blog Culinário | Blog Multipáginas Educacional em Django
+# <img align="absmiddle" alt="Logotipo do Blog Culinário: uma tigela fumegante" src="static/img/favicon.svg" width="30"> Blog Culinário
 
 **Português (Brasil)** · [English](README.en.md)
 

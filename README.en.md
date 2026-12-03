@@ -1,6 +1,6 @@
 ![Blog Culinário: home page on desktop, with the search and the newest recipe, and a recipe page on a phone](assets/blog-culinario-django-home-desktop-e-celular.webp)
 
-# 🍲 Blog Culinário | Django Recipe Blog for Learning Web Development
+# <img align="absmiddle" alt="Blog Culinário logo: a steaming bowl" src="static/img/favicon.svg" width="30"> Blog Culinário
 
 [Português (Brasil)](README.md) · **English**
 
