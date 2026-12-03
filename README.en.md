@@ -51,7 +51,7 @@ For beginners, the biggest challenge is not memorizing Django commands but under
   <img alt="Five-step animation of the live demo: the recipe list with an empty search field; the word tomate typed in; 5 recipes for &quot;tomate&quot;; the Massas (pasta) pill active, with 2 recipes in Massas for &quot;tomate&quot;; and the Lasanha à bolonhesa recipe open, with ingredients and steps" src="assets/blog-culinario-django-busca-por-ingrediente-en.webp">
 </picture>
 
-_The live demo, in five steps: searching for "tomate" (tomato) finds 5 recipes, the Massas (pasta) pill filters without losing the search, and the recipe opens with ingredients and steps. The caption bar, the ring on what is about to be clicked and the frame timing were composed by a script._
+_The live demo, in five steps: searching for "tomate" (tomato) finds 5 recipes, the Massas (pasta) pill filters without losing the search, and the recipe opens with ingredients and steps._
 
 ---
 

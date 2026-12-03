@@ -51,7 +51,7 @@ Para quem está começando, o maior desafio não é decorar comandos do Django, 
   <img alt="Animação da demo em cinco passos: a lista de receitas com o campo de busca vazio; a palavra tomate digitada; 5 receitas para &quot;tomate&quot;; a pílula Massas ativa, com 2 receitas em Massas para &quot;tomate&quot;; e a Lasanha à bolonhesa aberta, com ingredientes e modo de preparo" src="assets/blog-culinario-django-busca-por-ingrediente.webp">
 </picture>
 
-_A demo no ar, em cinco passos: a busca por "tomate" acha 5 receitas, a pílula Massas filtra sem perder a busca e a receita abre com ingredientes e preparo. A faixa de legenda, o anel no que vai ser clicado e o ritmo dos quadros foram compostos por script._
+_A demo no ar, em cinco passos: a busca por "tomate" acha 5 receitas, a pílula Massas filtra sem perder a busca e a receita abre com ingredientes e preparo._
 
 ---
 
