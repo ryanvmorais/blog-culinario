@@ -44,6 +44,14 @@ Para quem está começando, o maior desafio não é decorar comandos do Django, 
 4. **Identidade Visual do Zero:** um design system pequeno em `static/css/tokens.css` (cores, tipografia, espaçamento como variáveis CSS) mantém o projeto 100% focado em Python, sem esconder como um front-end é montado.
 5. **Segurança em Camadas:** limite de tentativas por IP, com o IPv6 agrupado por rede /64 (login, Admin, cadastro e comentário) e honeypot + time-trap no formulário de comentário, implementados a partir de achados de uma auditoria de segurança real, não de especulação.
 6. **Desenvolvimento Guiado por Spec:** cada funcionalidade nova nasce em `specs/` antes do código, com requisitos, design e tarefas, e aprovação antes de avançar de fase.
+7. **Busca e Filtros na Própria URL:** a busca (no título e nos ingredientes, com `Q` e `icontains`) e as pílulas de categoria são só um formulário GET e links. A `ListView` lê os filtros no `get_queryset`, cada pílula mantém o termo buscado, e o resultado é um endereço que dá para compartilhar, sem uma linha de JavaScript.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/blog-culinario-django-busca-por-ingrediente-parada.webp">
+  <img alt="Animação da demo em cinco passos: a lista de receitas com o campo de busca vazio; a palavra tomate digitada; 5 receitas para &quot;tomate&quot;; a pílula Massas ativa, com 2 receitas em Massas para &quot;tomate&quot;; e a Lasanha à bolonhesa aberta, com ingredientes e modo de preparo" src="assets/blog-culinario-django-busca-por-ingrediente.webp">
+</picture>
+
+_A demo no ar, em cinco passos: a busca por "tomate" acha 5 receitas, a pílula Massas filtra sem perder a busca e a receita abre com ingredientes e preparo. A faixa de legenda, o anel no que vai ser clicado e o ritmo dos quadros foram compostos por script._
 
 ---
 

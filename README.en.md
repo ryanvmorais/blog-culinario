@@ -44,6 +44,14 @@ For beginners, the biggest challenge is not memorizing Django commands but under
 4. **Visual Identity from Scratch:** a small design system in `static/css/tokens.css` (colors, typography and spacing as CSS variables) keeps the project 100% focused on Python, without hiding how a front end is put together.
 5. **Layered Security:** per-IP attempt limits, with IPv6 grouped by /64 network (login, Admin, sign-up and comments) and a honeypot + time-trap on the comment form, implemented from the findings of a real security audit, not from speculation.
 6. **Spec-Driven Development:** every new feature is born in `specs/` before the code, with requirements, design and tasks, and approval before moving to the next phase.
+7. **Search and Filters in the URL Itself:** the search (in titles and ingredients, with `Q` and `icontains`) and the category pills are just a GET form and links. The `ListView` reads the filters in `get_queryset`, each pill keeps the search term, and the result is an address you can share, without a single line of JavaScript.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/blog-culinario-django-busca-por-ingrediente-parada-en.webp">
+  <img alt="Five-step animation of the live demo: the recipe list with an empty search field; the word tomate typed in; 5 recipes for &quot;tomate&quot;; the Massas (pasta) pill active, with 2 recipes in Massas for &quot;tomate&quot;; and the Lasanha à bolonhesa recipe open, with ingredients and steps" src="assets/blog-culinario-django-busca-por-ingrediente-en.webp">
+</picture>
+
+_The live demo, in five steps: searching for "tomate" (tomato) finds 5 recipes, the Massas (pasta) pill filters without losing the search, and the recipe opens with ingredients and steps. The caption bar, the ring on what is about to be clicked and the frame timing were composed by a script._
 
 ---
 
