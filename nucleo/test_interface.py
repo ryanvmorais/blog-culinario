@@ -215,19 +215,6 @@ def test_abertura_da_home_nao_passa_da_largura_da_tela() -> None:
     assert "overflow-wrap: anywhere;" in _bloco_css(CSS_BASE, ".nota-codigo a")
 
 
-def test_movimento_reduzido_desliga_rolagem_suave_e_elevacao() -> None:
-    """RF-11: quem pede menos movimento não recebe rolagem suave nem hover animado."""
-    achado = re.search(
-        r"@media \(prefers-reduced-motion: reduce\) \{(.*)\n\}", CSS_BASE, re.DOTALL
-    )
-    assert achado, "bloco prefers-reduced-motion ausente"
-    bloco = achado.group(1)
-
-    assert "scroll-behavior: auto;" in bloco
-    assert "transition: none;" in bloco
-    assert "transform: none;" in bloco
-
-
 def test_tamanhos_de_fonte_saem_da_escala_de_tokens() -> None:
     """
     Todo ``font-size`` do ``base.css`` usa um token ``--texto-*``.
@@ -240,6 +227,19 @@ def test_tamanhos_de_fonte_saem_da_escala_de_tokens() -> None:
     assert valores, "nenhum font-size encontrado"
     soltos = [v for v in valores if not re.fullmatch(r"var\(--texto-[a-z0-9]+\)", v)]
     assert soltos == []
+
+
+def test_movimento_reduzido_desliga_rolagem_suave_e_elevacao() -> None:
+    """RF-11: quem pede menos movimento não recebe rolagem suave nem hover animado."""
+    achado = re.search(
+        r"@media \(prefers-reduced-motion: reduce\) \{(.*)\n\}", CSS_BASE, re.DOTALL
+    )
+    assert achado, "bloco prefers-reduced-motion ausente"
+    bloco = achado.group(1)
+
+    assert "scroll-behavior: auto;" in bloco
+    assert "transition: none;" in bloco
+    assert "transform: none;" in bloco
 
 
 def test_borda_dos_campos_tem_contraste_de_3_para_1() -> None:
