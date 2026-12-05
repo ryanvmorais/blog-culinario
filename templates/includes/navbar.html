@@ -29,7 +29,6 @@
     </button>
 
     <nav class="navbar__painel" id="menu-principal" aria-label="Navegação principal">
-      {# Sobre entra quando a spec correspondente for implementada. #}
       <ul class="navbar__links">
         <li>
           <a href="{% url 'nucleo:home' %}"{% if request.resolver_match.view_name == "nucleo:home" %} aria-current="page"{% endif %}>Início</a>
