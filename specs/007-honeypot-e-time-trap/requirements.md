@@ -5,7 +5,7 @@ date: 2026-09-12
 related:
   - 005-comentarios/requirements.md
   - 006-limitacao-de-taxa/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 007 — Honeypot e time-trap no formulário de comentário

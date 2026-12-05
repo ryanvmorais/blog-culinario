@@ -6,7 +6,7 @@ related:
   - 002-listagem-detalhe-receitas/requirements.md
   - 003-busca-e-filtros/requirements.md
   - 008-correcoes-de-interface/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 012 — Redesenho da home — design

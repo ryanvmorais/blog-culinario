@@ -3,7 +3,7 @@ feature: Modelagem de domínio das receitas (Categoria, Receita, Tag)
 status: concluído
 date: 2026-09-12
 related: []
-origin: concepcao
+origin: concepção
 ---
 
 # 001 — Modelagem de domínio das receitas — design
@@ -17,7 +17,7 @@ spec — só o domínio e a superfície de administração via `/admin/`.
 
 ## Layout de módulos
 
-```
+```text
 receitas/
   models.py     # Categoria, Tag, Receita
   utils.py      # gerar_slug_unico() — compartilhado pelos 3 models

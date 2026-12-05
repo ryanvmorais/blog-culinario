@@ -3,7 +3,7 @@ feature: Modelagem de domínio das receitas (Categoria, Receita, Tag)
 status: concluído
 date: 2026-09-12
 related: []
-origin: concepcao
+origin: concepção
 ---
 
 # 001 — Modelagem de domínio das receitas — Tasks

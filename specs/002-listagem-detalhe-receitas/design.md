@@ -4,7 +4,7 @@ status: concluído
 date: 2026-09-12
 related:
   - 001-modelagem-receitas/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 002 — Listagem e detalhe público de receitas — design
@@ -18,7 +18,7 @@ cartão de receita compartilhado entre a listagem e a home. A home
 
 ## Layout de módulos
 
-```
+```text
 receitas/
   views.py            # ReceitaListView, ReceitaDetailView
   urls.py              # "" -> lista, "<slug>/" -> detalhe

@@ -5,7 +5,7 @@ date: 2026-10-18
 related:
   - 000-fundacao/requirements.md
   - 005-comentarios/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 008 — Correções da auditoria de interface — design
@@ -21,7 +21,7 @@ três apps (CSS, base, páginas de erro).
 
 ## Layout de módulos
 
-```
+```text
 static/css/tokens.css        # + --cor-borda-campo, --cor-erro-fundo, bloco do tema escuro
 static/css/fontes.css        # novo: @font-face de Fraunces e Inter (latin)
 static/css/base.css          # .botao, .estado-vazio, .pagina-formulario, .so-leitor-de-tela,

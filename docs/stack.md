@@ -8,7 +8,7 @@ está no `uv.lock`; decisões de arquitetura mais profundas entram como
 
 Como as camadas se encaixam:
 
-```
+```text
 Navegador
    |  HTML + CSS + JS vanilla (static/, templates/)
    v

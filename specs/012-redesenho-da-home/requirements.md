@@ -7,7 +7,7 @@ related:
   - 003-busca-e-filtros/requirements.md
   - 005-comentarios/requirements.md
   - 008-correcoes-de-interface/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 012 — Redesenho da home

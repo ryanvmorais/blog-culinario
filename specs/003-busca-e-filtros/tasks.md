@@ -4,7 +4,7 @@ status: concluído
 date: 2026-09-12
 related:
   - 002-listagem-detalhe-receitas/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 003 — Busca textual e filtros por categoria/tag — Tasks

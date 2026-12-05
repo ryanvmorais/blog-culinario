@@ -6,7 +6,7 @@ related:
   - 006-limitacao-de-taxa/requirements.md
   - 009-modo-demonstracao/requirements.md
   - 010-descoberta/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 011 — Hospedagem da demonstração na Railway — design

@@ -3,7 +3,7 @@ feature: Autenticação de usuários (cadastro, login, logout)
 status: concluído
 date: 2026-09-12
 related: []
-origin: concepcao
+origin: concepção
 ---
 
 # 004 — Autenticação de usuários — design
@@ -19,7 +19,7 @@ transversais: `base.html` ganha uma área de mensagens
 
 ## Layout de módulos
 
-```
+```text
 usuarios/
   forms.py     # FormularioCadastro (UserCreationForm + email opcional)
   views.py     # CadastroView, EntrarView (LoginView), SairView (LogoutView)

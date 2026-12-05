@@ -6,7 +6,7 @@ related:
   - 001-modelagem-receitas/requirements.md
   - 002-listagem-detalhe-receitas/requirements.md
   - 004-autenticacao/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 005 — Comentários em receitas

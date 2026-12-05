@@ -6,7 +6,7 @@ related:
   - 004-autenticacao/requirements.md
   - 005-comentarios/requirements.md
   - 011-hospedagem/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 006 — Limitação de taxa em login e comentários — design

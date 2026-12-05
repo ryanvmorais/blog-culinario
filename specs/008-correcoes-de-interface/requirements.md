@@ -5,7 +5,7 @@ date: 2026-10-18
 related:
   - 000-fundacao/requirements.md
   - 005-comentarios/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 008 — Correções da auditoria de interface

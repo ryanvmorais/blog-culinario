@@ -3,7 +3,7 @@ feature: Autenticação de usuários (cadastro, login, logout)
 status: concluído
 date: 2026-09-12
 related: []
-origin: concepcao
+origin: concepção
 ---
 
 # 004 — Autenticação de usuários — Tasks
