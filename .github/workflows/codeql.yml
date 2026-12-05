@@ -1,18 +1,18 @@
-# Code scanning do CodeQL (GitHub Actions), como workflow do repositorio e nao como o
-# "default setup" do GitHub: o default roda num rotulo de runner que o repositorio nao
-# controla, a versao do CodeQL fica a cargo do GitHub e o repositorio nao mostra que a
-# analise existe. Aqui o runner e fixo como nos outros workflows, as Actions sao fixadas
+# Code scanning do CodeQL (GitHub Actions), como workflow do repositório e não como o
+# "default setup" do GitHub: o default roda num rótulo de runner que o repositório não
+# controla, a versão do CodeQL fica a cargo do GitHub e o repositório não mostra que a
+# análise existe. Aqui o runner é fixo como nos outros workflows, as Actions são fixadas
 # por SHA (o Dependabot as atualiza) e um job travado pode ser re-executado. Os alertas
-# aparecem na aba Security do repositorio.
+# aparecem na aba Security do repositório.
 #
-# Um job por linguagem, cada um com a propria categoria, para os alertas nao se misturarem:
-#   actions                  os proprios workflows de .github/workflows/
+# Um job por linguagem, cada um com a própria categoria, para os alertas não se misturarem:
+#   actions                  os próprios workflows de .github/workflows/
 #   javascript-typescript    o static/js/ (interacoes.js) e o resumo do Lighthouse
 #   python                   o projeto Django inteiro
-# Nenhum precisa de build (`build-mode: none`): o CodeQL le o codigo-fonte.
+# Nenhum precisa de build (`build-mode: none`): o CodeQL lê o código-fonte.
 #
-# As Actions ficam fixadas pelo SHA do commit, com a versao no comentario: uma tag pode ser
-# movida para outro commit, o SHA nao.
+# As Actions ficam fixadas pelo SHA do commit, com a versão no comentário: uma tag pode ser
+# movida para outro commit, o SHA não.
 name: CodeQL
 
 on:
@@ -20,17 +20,17 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  # Semanal, domingo as 12:00 UTC (09:00 em Sao Paulo, junto do Dependabot): consultas novas
-  # chegam ao pacote do CodeQL sem mudanca no repositorio.
+  # Semanal, domingo às 12:00 UTC (09:00 em São Paulo, junto do Dependabot): consultas novas
+  # chegam ao pacote do CodeQL sem mudança no repositório.
   schedule:
     - cron: "0 12 * * 0"
 
-# So leitura por padrao; o job de analise pede o unico escopo a mais de que precisa.
+# Só leitura por padrão; o job de análise pede o único escopo a mais de que precisa.
 permissions:
   contents: read
 
-# Um push novo no mesmo PR deixa a analise anterior sem sentido; na main e no agendamento
-# todo run e mantido, para nenhum resultado se perder.
+# Um push novo no mesmo PR deixa a análise anterior sem sentido; na main e no agendamento
+# todo run é mantido, para nenhum resultado se perder.
 concurrency:
   group: codeql-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -46,15 +46,15 @@ jobs:
       # Envia o resultado (SARIF) para a aba Security.
       security-events: write
     strategy:
-      # Uma linguagem com problema nao derruba a analise das outras.
+      # Uma linguagem com problema não derruba a análise das outras.
       fail-fast: false
       matrix:
         language: [actions, javascript-typescript, python]
     steps:
-      - name: Baixar o repositorio
+      - name: Baixar o repositório
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Nenhum passo seguinte usa o token do GitHub; ele nao fica no disco.
+          # Nenhum passo seguinte usa o token do GitHub; ele não fica no disco.
           persist-credentials: false
 
       - name: Iniciar o CodeQL
