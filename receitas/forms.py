@@ -101,7 +101,7 @@ class FormularioComentario(forms.ModelForm):
         max_length=TAMANHO_MAXIMO_COMENTARIO,
         label="Comentário",
         widget=forms.Textarea(
-            attrs={"rows": 4, "placeholder": "Deixe seu comentário..."}
+            attrs={"rows": 4, "placeholder": "Deixe seu comentário…"}
         ),
         error_messages={
             "required": "O comentário não pode ficar vazio.",

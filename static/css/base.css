@@ -511,7 +511,7 @@ a.navbar__acao:hover {
 
 .nota-codigo code {
   font-family: var(--fonte-mono);
-  font-size: 0.85em;
+  font-size: var(--texto-xs);
 }
 
 .nota-codigo a {

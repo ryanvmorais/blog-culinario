@@ -215,6 +215,20 @@ def test_abertura_da_home_nao_passa_da_largura_da_tela() -> None:
     assert "overflow-wrap: anywhere;" in _bloco_css(CSS_BASE, ".nota-codigo a")
 
 
+def test_tamanhos_de_fonte_saem_da_escala_de_tokens() -> None:
+    """
+    Todo ``font-size`` do ``base.css`` usa um token ``--texto-*``.
+
+    Um valor solto fica fora da escala: o código das notas de "Por dentro", em
+    ``0.85em``, saía com 12,2 px, quase igual aos 12,8 px do ``--texto-xs``.
+    """
+    valores = re.findall(r"font-size:\s*([^;]+);", CSS_BASE)
+
+    assert valores, "nenhum font-size encontrado"
+    soltos = [v for v in valores if not re.fullmatch(r"var\(--texto-[a-z0-9]+\)", v)]
+    assert soltos == []
+
+
 def test_movimento_reduzido_desliga_rolagem_suave_e_elevacao() -> None:
     """RF-11: quem pede menos movimento não recebe rolagem suave nem hover animado."""
     achado = re.search(
@@ -380,6 +394,22 @@ def test_lista_sem_filtro_mantem_a_frase_de_sempre(client: Client) -> None:
 
     assert "Todas as receitas publicadas, da mais recente" in html.split("<main>")[1]
     assert "Limpar filtro" not in html
+
+
+def test_busca_sem_resultado_nao_diz_todas_as_receitas(client: Client) -> None:
+    """
+    Sem resultado, a abertura some e só o estado vazio dá a notícia.
+
+    A frase "Todas as receitas publicadas" acima do "Nenhuma receita
+    encontrada" contradizia o estado vazio.
+    """
+    _receita_publicada()
+
+    html = client.get(reverse("receitas:lista"), {"q": "zzzz"}).content.decode()
+    principal = html.split("<main>")[1]
+
+    assert "Nenhuma receita encontrada" in principal
+    assert "Todas as receitas publicadas, da mais recente" not in principal
 
 
 def test_estados_vazios_ficam_no_bloco_centrado(client: Client) -> None:

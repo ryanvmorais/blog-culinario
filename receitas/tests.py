@@ -569,7 +569,7 @@ def test_busca_com_resultado_diz_o_termo_e_oferece_limpar(client: Client) -> Non
 
     html = client.get(reverse("receitas:lista"), {"q": "cenoura"}).content.decode()
 
-    assert 'para <strong>"cenoura"</strong>' in html
+    assert "para <strong>&ldquo;cenoura&rdquo;</strong>" in html
     assert "Limpar filtro" in html
 
 
@@ -595,7 +595,8 @@ def test_estado_vazio_mostra_mensagem_com_termo_buscado(client: Client) -> None:
     # Só o parágrafo do estado vazio: o campo de busca também ecoa o termo.
     vazio = _trecho(resposta.content.decode(), '<p class="estado-vazio">', "<a ")
     assert " ".join(vazio.split()) == (
-        '<p class="estado-vazio"> Nenhuma receita encontrada para "abobora".'
+        '<p class="estado-vazio"> Nenhuma receita encontrada'
+        " para &ldquo;abobora&rdquo;."
     )
     # Sem resultado, a abertura não diz "0 receitas": o estado vazio já diz.
     assert "Limpar filtro" not in resposta.content.decode()
