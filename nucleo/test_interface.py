@@ -190,6 +190,25 @@ def test_botao_de_formulario_largo_no_celular_e_do_tamanho_do_texto_no_desktop()
     assert "align-self: center;" in desktop.group(1)
 
 
+def test_titulos_e_paragrafos_nao_terminam_com_palavra_sozinha() -> None:
+    """
+    Títulos, parágrafos e itens de lista usam ``text-wrap: pretty``.
+
+    Sem ele, "chocolate" ficava sozinho na última linha do título da receita.
+    No celular, os títulos usam ``balance``, que divide a coluna estreita em
+    linhas de largura parecida.
+    """
+    celular = re.search(r"@media \(max-width: 720px\) \{(.*?)\n\}", CSS_BASE, re.DOTALL)
+    assert celular, "bloco do celular ausente"
+
+    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "h1,\nh2,\nh3,\nh4")
+    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "p")
+    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "li")
+    assert re.search(
+        r"h4 \{\s*text-wrap: balance;\s*\}", celular.group(1)
+    ), "títulos sem balance no celular"
+
+
 def test_capa_da_receita_reserva_o_espaco_antes_da_foto() -> None:
     """RF-09: sem ``aspect-ratio`` a foto empurra o texto quando chega (CLS 0,226)."""
     assert "aspect-ratio: 4 / 3;" in _bloco_css(CSS_BASE, ".receita-detalhe__capa")
@@ -226,25 +245,6 @@ def test_movimento_reduzido_desliga_rolagem_suave_e_elevacao() -> None:
     assert "scroll-behavior: auto;" in bloco
     assert "transition: none;" in bloco
     assert "transform: none;" in bloco
-
-
-def test_titulos_e_paragrafos_nao_terminam_com_palavra_sozinha() -> None:
-    """
-    Títulos, parágrafos e itens de lista usam ``text-wrap: pretty``.
-
-    Sem ele, "chocolate" ficava sozinho na última linha do título da receita.
-    No celular, os títulos usam ``balance``, que divide a coluna estreita em
-    linhas de largura parecida.
-    """
-    celular = re.search(r"@media \(max-width: 720px\) \{(.*?)\n\}", CSS_BASE, re.DOTALL)
-    assert celular, "bloco do celular ausente"
-
-    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "h1,\nh2,\nh3,\nh4")
-    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "p")
-    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "li")
-    assert re.search(
-        r"h4 \{\s*text-wrap: balance;\s*\}", celular.group(1)
-    ), "títulos sem balance no celular"
 
 
 def test_borda_dos_campos_tem_contraste_de_3_para_1() -> None:
