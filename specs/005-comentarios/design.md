@@ -6,7 +6,7 @@ related:
   - 001-modelagem-receitas/requirements.md
   - 002-listagem-detalhe-receitas/requirements.md
   - 004-autenticacao/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 005 — Comentários em receitas — design
@@ -20,7 +20,7 @@ o convite de login). Admin ganha `ComentarioAdmin` com moderação por flag.
 
 ## Layout de módulos
 
-```
+```text
 receitas/
   models.py    # + Comentario
   forms.py     # novo: FormularioComentario

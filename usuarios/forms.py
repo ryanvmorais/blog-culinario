@@ -18,9 +18,9 @@ AJUDA_SENHA = (
 )
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Acessibilidade dos formulários de acesso
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 class FormularioAcessivelMixin(forms.BaseForm):
     """
     Liga cada erro ao seu campo e decide onde o foco começa.
@@ -70,9 +70,9 @@ class FormularioAcessivelMixin(forms.BaseForm):
             self.fields[invalidos[0]].widget.attrs["autofocus"] = True
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Formulários
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 class FormularioEntrar(FormularioAcessivelMixin, AuthenticationForm):
     """Login nativo do Django, com os erros ligados aos campos e sem autofoco."""
 

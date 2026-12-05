@@ -7,7 +7,7 @@ related:
   - 003-busca-e-filtros/requirements.md
   - 008-correcoes-de-interface/requirements.md
   - 009-modo-demonstracao/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 010 — Descoberta pelos buscadores e pelas redes sociais — Tasks

@@ -38,9 +38,9 @@ User = get_user_model()
 RAIZ = Path(__file__).resolve().parent.parent
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Builders
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _categoria(nome: str = "Sobremesas") -> Categoria:
     """
     Cria uma categoria.
@@ -111,9 +111,9 @@ def _home(client: Client) -> Any:
     return client.get(reverse("nucleo:home"))
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Contexto da view (RF-03, RF-05, RF-07, ADR-1)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_destaque_e_a_mais_recente_e_as_recentes_nao_a_repetem(client: Client) -> None:
     receitas = [_receita(titulo=f"Receita {n}") for n in range(5)]
     # Criadas no mesmo instante, empatariam no criado_em (o relógio do Windows
@@ -159,9 +159,9 @@ def test_sem_receita_publicada_nao_ha_destaque(client: Client) -> None:
     assert contexto["categorias"] == []
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Consultas fixas (RNF-02)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_numero_de_consultas_nao_cresce_com_as_receitas(
     client: Client, django_assert_num_queries: DjangoAssertNumQueries
 ) -> None:
@@ -176,9 +176,9 @@ def test_numero_de_consultas_nao_cresce_com_as_receitas(
         _home(client)
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Leitura do HTML
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 class _Leitor(HTMLParser):
     """
     Junta os níveis de título e os links de uma página renderizada.
@@ -255,9 +255,9 @@ def _html(client: Client) -> str:
     return str(_home(client).content.decode())
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Abertura (RF-01 a RF-04)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_abertura_tem_duas_colunas_com_receita_e_uma_sem(client: Client) -> None:
     vazia = _html(client)
     _receita()
@@ -316,9 +316,9 @@ def test_convite_a_conta_so_sem_login(client: Client) -> None:
     assert "Quer comentar uma receita?" not in logado
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Receita em destaque (RF-05, RNF-05)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_destaque_tem_um_link_no_titulo_e_a_capa_fora_do_tab(client: Client) -> None:
     receita = _receita(titulo="Shakshuka", resumo="Ovos no molho de tomate.")
 
@@ -346,9 +346,9 @@ def test_capa_do_destaque_nao_e_lazy(client: Client) -> None:
     assert 'fetchpriority="high"' in destaque
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Categorias (RF-06)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_pilulas_com_contagem_ordem_e_link_de_filtro(client: Client) -> None:
     massas = _categoria("Massas")
     lanches = _categoria("Lanches")
@@ -372,9 +372,9 @@ def test_sem_categoria_com_receita_a_secao_some(client: Client) -> None:
     assert "titulo-categorias" not in _html(client)
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Recentes (RF-07)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_recentes_mostram_tres_e_o_botao_para_a_listagem(client: Client) -> None:
     for indice in range(6):
         _receita(titulo=f"Prato {indice}")
@@ -399,9 +399,9 @@ def test_sem_receita_publicada_mostra_o_estado_vazio(client: Client) -> None:
     assert "Nenhuma receita publicada ainda." in secao
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Por dentro (RF-09, RF-10)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_por_dentro_tem_as_quatro_notas_com_link_para_o_codigo(client: Client) -> None:
     secao = _trecho(_html(client), 'id="por-dentro"', "</section>")
     links = [link["href"] or "" for link in _ler(secao).links]
@@ -439,9 +439,9 @@ def test_a_nota_esta_pagina_descreve_o_codigo_de_verdade() -> None:
     assert "annotate(" in modelos and "Count(" in modelos
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Rótulos e títulos (RF-11, RNF-04)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_rotulos_ficam_fora_do_titulo(client: Client) -> None:
     for _ in range(2):
         _receita()

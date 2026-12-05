@@ -58,33 +58,31 @@ completa e `blog_culinario/settings/prod.py` para o que produção exige a mais
 
 ## Arquitetura
 
-```
-blog_culinario/settings/   # base.py (comum) + dev.py / prod.py (por ambiente)
-blog_culinario/limitacao.py # rate limit por rede (IP; IPv6 por /64) via cache do Django: login, Admin, cadastro e comentário (spec 006 e adendo)
-blog_culinario/site_admin.py # site do Admin com o login limitado, ligado pelo ConfigAdmin no INSTALLED_APPS (spec 006, adendo)
-blog_culinario/cache.py    # CacheArquivoAtomico: cache em arquivo com add() e incr() atômicos entre workers (spec 011)
-blog_culinario/origem.py   # trava de origem (X-Origin-Verify + ORIGEM_SEGREDO) e ip_do_visitante() (spec 011)
-blog_culinario/cabecalhos.py # middleware do Permissions-Policy; a CSP é o SECURE_CSP nativo do base.py (spec 011)
-blog_culinario/demonstracao.py # modo demonstração: conta pública, mensagens e context processor (spec 009)
-blog_culinario/endereco.py # URL_PUBLICA: validação na subida e url_absoluta() (spec 010)
-blog_culinario/descoberta.py # canonical (context processor), sitemaps, robots.txt, sitemap.xml e security.txt (spec 010)
-nucleo/                    # a home (spec 012), a view servir_midia (capas), as tags {% capturar %} (templatetags/metadados.py), {% link_repositorio %} e {% categorias_do_rodape %} (templatetags/navegacao.py) e os testes transversais (home, menu e rodapé, interface, tema escuro, descoberta, cabeçalhos, hospedagem, limitação de taxa, comentários de template, README em inglês, impessoalidade)
-receitas/                  # domínio principal: Receita, Categoria, Tag, Comentario; management/commands/semear_dados_demo.py (dados do Lighthouse CI) e seu teste; test_pagina_receita.py e test_listagem.py (spec 012, adendo)
-usuarios/                  # autenticação (django.contrib.auth); Entrar e Cadastro no .cartao-acesso, campo por templates/usuarios/campo.html (spec 012, adendo 2); management/commands/criar_conta_demonstracao.py
-templates/                 # base.html + includes/ (navbar com o painel do celular, rodapé em colunas, rodapé de uma linha das páginas de erro) + erro.html (layout sem sessão) e 400, 403, 403_csrf, 404 e 500
-static/css/                # design system: tokens.css (variáveis e tema escuro), fontes.css (@font-face) e base.css
-static/fonts/              # Inter e Fraunces (woff2 variável, subconjunto latin, licença OFL)
-static/js/, static/img/    # interacoes.js (JS puro, sem build) e favicon.svg
-assets/                    # imagens do README e do social preview
-specs/                     # spec-driven development — ver specs/README.md
-docs/stack.md              # o que compõe a stack, por que e o que estudar
-docs/referencia/           # mergulhos por assunto que o CLAUDE.md resume (lighthouse-ci.md)
-docs/design-system.html    # catálogo visual (tokens, tipografia, componentes); abra direto no navegador — usa o tokens.css e o base.css do site
-.github/                   # CI (ci.yml), pip-audit semanal (pip-audit.yml), CodeQL (codeql.yml), Lighthouse CI (lighthouse.yml + lighthouse/), Dependabot (uv + github-actions), formulário de issue (com o atalho para o aviso privado de segurança) e template de PR
-SECURITY.md                # política de segurança: relato privado pelos avisos do GitHub, prazos e escopo
-railpack.json              # build e start na Railway: uv sync --locked, collectstatic, migrate e gunicorn, sempre com settings.prod (spec 011)
-conftest.py                # pytest: cache e mídia em pasta temporária; hash de senha MD5 nos testes (o PBKDF2 real é conferido no test_hospedagem.py)
-```
+Três apps Django sobre o pacote do projeto. `blog_culinario/` guarda as settings
+(`base.py` comum, `dev.py` e `prod.py` por ambiente) e os módulos transversais, um
+por assunto, cada um nascido de uma spec. `nucleo/` tem a home, as template tags e
+os testes que valem para o site inteiro (interface, tema escuro, cabeçalhos,
+hospedagem, impessoalidade); `receitas/` é o domínio (`Receita`, `Categoria`,
+`Tag`, `Comentario`); `usuarios/` cuida do acesso, sobre o `django.contrib.auth`.
+O front é CSS e JS puros, sem build step, e as fontes (Inter e Fraunces, OFL) ficam
+em `static/fonts/`. Em produção, o `railpack.json` sobe tudo sempre com o
+`settings.prod`.
+
+| Vai mexer em… | Leia antes |
+| --- | --- |
+| Limitação de taxa (login, Admin, cadastro, comentário) | `blog_culinario/limitacao.py` e `site_admin.py`, o site do Admin com o login limitado, ligado pelo `ConfigAdmin` no `INSTALLED_APPS` (spec 006 e adendo) |
+| IP do visitante, trava de origem, cache | `blog_culinario/origem.py` (`ip_do_visitante()`, `X-Origin-Verify` + `ORIGEM_SEGREDO`) e `cache.py` (`add()` e `incr()` atômicos entre workers) (spec 011) |
+| Cabeçalhos de segurança | `blog_culinario/cabecalhos.py` (Permissions-Policy); a CSP é o `SECURE_CSP` nativo do `base.py` (spec 011) |
+| URL absoluta, canonical, sitemap, `robots.txt`, `security.txt` | `blog_culinario/endereco.py` e `descoberta.py` (spec 010) |
+| Modo demonstração | `blog_culinario/demonstracao.py` e o comando `criar_conta_demonstracao` (spec 009) |
+| Home, menu e rodapé | `nucleo/templatetags/navegacao.py` e `metadados.py` (spec 012) |
+| Página da receita e listagem | `receitas/test_pagina_receita.py` e `test_listagem.py` (spec 012, adendo) |
+| Entrar e Cadastro | `.cartao-acesso` e `usuarios/templates/usuarios/campo.html` (spec 012, adendo 2) |
+| Páginas de erro | `templates/erro.html`, layout sem sessão (seção "Interface", abaixo) |
+| CSS, cores, componentes | `static/css/tokens.css` e o catálogo `docs/design-system.html`, que abre direto no navegador com o CSS do site |
+| Dados do Lighthouse CI | o comando `semear_dados_demo` e [docs/referencia/lighthouse-ci.md](docs/referencia/lighthouse-ci.md) |
+| Testes | `conftest.py`: cache e mídia em pasta temporária e hash de senha MD5 (o PBKDF2 real é conferido no `nucleo/test_hospedagem.py`) |
+| Stack e o porquê de cada peça | [docs/stack.md](docs/stack.md) |
 
 Cada app novo do domínio segue o padrão de `nucleo`: `views.py` com funções
 simples primeiro, `urls.py` com `app_name` namespaced, templates em

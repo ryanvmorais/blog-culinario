@@ -77,9 +77,9 @@ def _tres_categorias() -> None:
     _receita(titulo="Lasanha", categoria=massas, publicado=False)
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # RF-25 — busca
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_busca_tem_o_desenho_da_home(client: Client) -> None:
     """Rótulo, campo ``q`` e botão na linha da busca da home (RF-25)."""
     html = _listagem(client)
@@ -108,9 +108,9 @@ def test_busca_mantem_a_categoria_e_a_tag_ativas(client: Client) -> None:
     assert '<input type="hidden" name="tag" value="vegana" />' in busca
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # RF-26 — pílulas
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_pilulas_na_ordem_da_home_com_todas_na_frente(client: Client) -> None:
     """A pílula "Todas" vem primeiro; depois por contagem, sem a de rascunho (RF-26)."""
     _tres_categorias()
@@ -204,9 +204,9 @@ def test_cartao_leva_a_categoria_e_a_capa_tem_o_titulo(client: Client) -> None:
     assert 'alt="Pudim"' in cartao
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # RF-27 e RNF-08 — paginação e consultas
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_paginacao_diz_a_pagina_e_o_total(client: Client) -> None:
     """A navegação anuncia onde se está: "Página 1 de 2" (spec 002, RF-02)."""
     categoria = _categoria(nome="Doces")

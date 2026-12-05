@@ -7,7 +7,7 @@ related:
   - 005-comentarios/requirements.md
   - 006-limitacao-de-taxa/requirements.md
   - 007-honeypot-e-time-trap/requirements.md
-origin: concepcao
+origin: concepção
 ---
 
 # 009 — Modo demonstração — design
@@ -99,9 +99,9 @@ caminho de hoje fica intacto.
 
 ### `usuarios/management/commands/criar_conta_demonstracao.py`
 
-`get_or_create(username=USUARIO_DEMONSTRACAO)` e, criada ou não, `set_password
-(SENHA_DEMONSTRACAO)`, `is_active=True`, `is_staff=False`, `is_superuser=False` e
-`save()` (RF-05). Escreve no `stdout` "Conta de demonstração criada." ou "Conta de
+`get_or_create(username=USUARIO_DEMONSTRACAO)` e, criada ou não,
+`set_password(SENHA_DEMONSTRACAO)`, `is_active=True`, `is_staff=False`,
+`is_superuser=False` e `save()` (RF-05). Escreve no `stdout` "Conta de demonstração criada." ou "Conta de
 demonstração atualizada.". Com o modo desligado, roda do mesmo jeito e acrescenta um
 aviso (`self.style.WARNING`) de que a conta publica comentários de verdade enquanto o modo
 estiver desligado (ADR-6).
@@ -197,7 +197,7 @@ Nenhuma URL nova; as três que mudam respondem como hoje com o modo desligado.
 
 Linha de comando: `uv run python manage.py criar_conta_demonstracao` (sem argumentos).
 
-## Interface
+## Desenho
 
 Decisão de projeto (2026-11-16): o aviso fixo fica **acima do formulário**, lido antes do
 primeiro campo; uma nota abaixo do botão foi descartada porque o visitante só a leria
@@ -287,8 +287,8 @@ o aviso do comando é a proteção.
 - **Lighthouse CI:** login e cadastro passam a ser auditados com o aviso, que é o que a
   instância pública mostra. O peso da página cresce algumas centenas de bytes; os limites
   de `.github/lighthouse/` não mudam.
-- **Mensagem `info` com link:** primeira mensagem do projeto com HTML; `includes/
-  mensagens.html` não muda (o `{{ message }}` já respeita `SafeString`).
+- **Mensagem `info` com link:** primeira mensagem do projeto com HTML;
+  `includes/mensagens.html` não muda (o `{{ message }}` já respeita `SafeString`).
 - **Sem migration, sem dependência nova** (RNF-01).
 
 ## Estratégia de testes

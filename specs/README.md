@@ -31,7 +31,7 @@ Markdown puro — legíveis e úteis mesmo fora do Claude Code.
 
 ## Workflow
 
-```
+```text
 requirements.md ──(aprovação)──> design.md ──(aprovação)──> tasks.md ──(aprovação)──> implementação
 ```
 

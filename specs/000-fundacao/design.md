@@ -19,7 +19,7 @@ direto na `main`.
 
 ## Layout de módulos (como o repositório nasceu)
 
-```
+```text
 blog-culinario/
 ├── manage.py
 ├── blog_culinario/

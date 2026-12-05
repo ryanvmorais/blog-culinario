@@ -30,9 +30,9 @@ from PIL import Image, ImageOps
 
 from receitas.models import Categoria, Comentario, Receita, Tag
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Dados de demonstração
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Paleta (topo, base) dos gradientes que fazem as vezes de foto. Geradas aqui, com
 # o Pillow, para o comando não depender de rede (o Lighthouse CI roda isolado).
 CORES = [

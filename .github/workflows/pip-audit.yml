@@ -1,26 +1,26 @@
-# Auditoria semanal de CVEs nas dependencias (pip-audit sobre o uv.lock).
-# Existe porque o CI so roda em PR e o Dependabot nem sempre abre PR de correcao
-# (uma versao nova do Pillow pode nao virar PR): uma CVE publicada depois do ultimo
+# Auditoria semanal de CVEs nas dependências (pip-audit sobre o uv.lock).
+# Existe porque o CI só roda em PR e o Dependabot nem sempre abre PR de correção
+# (uma versão nova do Pillow pode não virar PR): uma CVE publicada depois do último
 # PR passaria despercebida. Run vermelho = vulnerabilidade conhecida no lock; o
-# GitHub avisa por e-mail quem editou o cron por ultimo. Para corrigir, suba a
-# dependencia afetada (`uv lock --upgrade-package <nome>`) e rode o portao de qualidade.
+# GitHub avisa por e-mail quem editou o cron por último. Para corrigir, suba a
+# dependência afetada (`uv lock --upgrade-package <nome>`) e rode o portão de qualidade.
 #
 # Audita o lock inteiro (runtime, extras e grupos de dev), sem depender de o projeto
-# ter o pip-audit como dependencia. A ferramenta roda com o mesmo cooldown de 7 dias
-# das demais dependencias.
+# ter o pip-audit como dependência. A ferramenta roda com o mesmo cooldown de 7 dias
+# das demais dependências.
 #
-# As Actions ficam fixadas pelo SHA do commit, com a versao no comentario: uma tag
-# pode ser movida depois de publicada, o SHA nao. O Dependabot (github-actions)
-# atualiza o SHA e o comentario juntos.
+# As Actions ficam fixadas pelo SHA do commit, com a versão no comentário: uma tag
+# pode ser movida depois de publicada, o SHA não. O Dependabot (github-actions)
+# atualiza o SHA e o comentário juntos.
 name: pip-audit semanal
 
 on:
   schedule:
-    # Segunda, 09:00 em Sao Paulo (UTC-3): depois dos PRs do Dependabot de domingo.
+    # Segunda, 09:00 em São Paulo (UTC-3): depois dos PRs do Dependabot de domingo.
     - cron: "0 12 * * 1"
   workflow_dispatch:
 
-# Um run por vez; um disparo manual no meio da semana nao empilha com o agendado.
+# Um run por vez; um disparo manual no meio da semana não empilha com o agendado.
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
@@ -35,7 +35,8 @@ jobs:
     # Um run normal leva menos de 1 minuto; o teto evita que um job travado gaste a cota.
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Baixa o repositório
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Nenhum passo seguinte precisa do token do GitHub; ele não fica no disco.
           persist-credentials: false
@@ -46,7 +47,7 @@ jobs:
       - name: Exporta o uv.lock para requirements
         run: uv export --frozen --no-emit-project --no-hashes --all-groups --all-extras -o requirements-audit.txt
 
-      # --no-deps: o export ja traz o grafo completo e travado; sem isso o pip-audit
-      # tentaria resolver de novo e auditaria um conjunto que nao e o do lock.
+      # --no-deps: o export já traz o grafo completo e travado; sem isso o pip-audit
+      # tentaria resolver de novo e auditaria um conjunto que não é o do lock.
       - name: pip-audit (CVEs conhecidas)
         run: uvx --exclude-newer "7 days" pip-audit --requirement requirements-audit.txt --no-deps --disable-pip

@@ -46,9 +46,9 @@ SENHA_DA_EQUIPE = "uma-senha-bem-forte-123"
 urlpatterns = [path("painel-de-teste/", admin.site.urls)]
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Builders
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 
 def _tentar(ip: str, chave: str = "login") -> bool:
@@ -77,9 +77,9 @@ def _esgotar(ip: str) -> None:
         assert not _tentar(ip)
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Identificador de rede (RF-06)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -131,9 +131,9 @@ def test_login_de_enderecos_do_mesmo_64_divide_o_limite(client: Client) -> None:
     assert "Muitas tentativas de login" in resposta.content.decode()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Teto do cache (RF-07)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 
 def test_contador_ativo_sobrevive_a_muitos_contadores_novos() -> None:
@@ -149,9 +149,9 @@ def test_contador_ativo_sobrevive_a_muitos_contadores_novos() -> None:
     assert _tentar("198.51.100.1")
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Login do Admin (RF-04)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 
 def _criar_equipe() -> None:
@@ -280,9 +280,9 @@ def test_limite_acompanha_o_admin_em_outro_caminho(
     assert not client.session.get("_auth_user_id")
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Teto e janela de cada formulário (spec 006, RF-01 a RF-03, adendo RF-05)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 # Os números ficam escritos aqui, e não importados das views: comparados com a
 # própria constante, um limite ou uma janela trocados passariam sem falha.
@@ -380,9 +380,9 @@ def test_cadastro_aceita_o_decimo_envio_e_recusa_o_decimo_primeiro(
     assert "Muitas tentativas de cadastro" in resposta.content.decode()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Registro no log (adendo 2, RF-09, RNF-06)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 # Valores fixos e fáceis de achar numa string: o teste do RNF-06 confere que
 # nem o IP do pedido nem o usuário digitado aparecem na linha do log.
