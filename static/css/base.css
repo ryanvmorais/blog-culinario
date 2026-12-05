@@ -18,6 +18,7 @@
  *   9. Rodapé
  *   10. Responsivo (mobile)
  *   11. Movimento reduzido
+ *   12. Alto contraste do Windows
  */
 
 /* 1. Reset e elementos base -------------------------------------------------
@@ -1373,5 +1374,21 @@ a.navbar__acao:hover {
 
   .cartao-receita:hover {
     transform: none;
+  }
+}
+
+/* 12. Alto contraste do Windows -----------------------------------------------
+   Com forced-colors, o navegador troca as cores pelas do sistema e apaga os
+   fundos: a pílula da categoria filtrada, marcada só pelo fundo terracota,
+   ficava igual às outras (WCAG 1.4.11). As cores de seleção do sistema
+   (Highlight) devolvem a marca no tema que o visitante escolheu; o
+   forced-color-adjust impede o navegador de trocá-las também. */
+@media (forced-colors: active) {
+  .pilula[aria-current="page"],
+  .pilula[aria-current="page"]:hover {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
   }
 }
