@@ -235,7 +235,7 @@ hero, tema escuro) e a tabela de contraste inclui os pares do tema escuro.
 
 1. **Favicon (RF-12):** desenho simples (tigela creme sobre quadrado terracota);
    é fácil de trocar (um arquivo SVG).
-2. **Tema escuro (RF-15):** aplicado como o mockup da auditoria (só tokens), em
+2. **Tema escuro (RF-15):** aplicado só por variáveis do `tokens.css`, em
    commit separado para ser fácil de remover.
 3. **Botões de formulário (RF-10):** o rótulo fica sempre no centro da caixa. No
    celular o botão ocupa a largura dos campos (alvo de toque); no computador, depois
