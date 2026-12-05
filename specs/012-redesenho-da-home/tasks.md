@@ -120,3 +120,16 @@ origin: concepcao
 - [x] Navegador real, a 390 e 1280 px, nos dois temas: axe-core sem violação e medidas de desenho em Entrar, Cadastro e nas cinco páginas de erro; capturas a 360, 390, 430 e 1280 px contra o protótipo do `design.md`; registrar em "Notas de implementação do adendo 2" do `design.md`. — RNF-14 (axe zerado em 28 combinações; medidas sem achado)
 - [x] Lighthouse de Entrar e Cadastro (mobile e desktop) dentro dos limites de `.github/lighthouse/`; registrar o resultado. — RNF-11 (Lighthouse CI do PR: asserções aprovadas nas 5 páginas, Entrar e Cadastro inclusive, em mobile e desktop)
 - [x] Portão de qualidade: `uv run ruff check .` → `uv run black --check .` → `uv run mypy .` → `uv run pytest`. — 481 passed, 3 skipped; ruff/black/mypy verdes
+
+## Adendo 3 (2026-12-05): página atual em Entrar e Cadastrar
+
+> Status do adendo 3: concluído (2026-12-05). Quebra o adendo 3 do `design.md` (RF-34 e RF-35).
+> As etapas continuam a numeração acima.
+
+## Etapa 12 — Página atual na conta
+
+- [x] `nucleo/test_menu_e_rodape.py` e `nucleo/test_interface.py`: as quatro páginas do menu com um `aria-current` só e o CSS das ações marcadas, vistos falhando antes da correção. — RF-35
+- [x] `templates/includes/navbar.html`: `aria-current="page"` em Entrar e Cadastrar pela rota. — RF-34
+- [x] `static/css/base.css`: `.navbar__acao[aria-current="page"]` na regra da barra e o Cadastrar marcado com `--cor-texto-invertido` no painel. — RF-34
+- [x] Navegador real, a 390 e 1280 px, nos dois temas: cor, fundo e sublinhado do item marcado e axe-core em Entrar e Cadastro; registrar em "Notas de implementação do adendo 3" do `design.md`. — RF-34 (axe zerado em 8 combinações)
+- [x] Portão de qualidade: `uv run ruff check .` → `uv run black --check .` → `uv run mypy .` → `uv run pytest`. — 603 passed; ruff/black/mypy verdes

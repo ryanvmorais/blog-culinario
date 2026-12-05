@@ -206,15 +206,26 @@ def test_botao_do_menu_tem_nome_estado_e_os_dois_icones(client: Client) -> None:
     assert 'id="menu-principal"' in barra
 
 
-def test_link_da_pagina_atual_fica_marcado(client: Client) -> None:
-    home = _barra(client, "nucleo:home")
-    lista = _barra(client, "receitas:lista")
+@pytest.mark.parametrize(
+    "rota",
+    ["nucleo:home", "receitas:lista", "usuarios:entrar", "usuarios:cadastro"],
+)
+def test_so_o_link_da_pagina_atual_fica_marcado(client: Client, rota: str) -> None:
+    """
+    Cada página do menu marca o próprio link, e só ele (spec 012, RF-16 e RF-34).
 
-    assert f'href="{reverse("nucleo:home")}" aria-current="page"' in home
-    assert f'href="{reverse("receitas:lista")}" aria-current="page"' not in home
-    assert f'href="{reverse("receitas:lista")}" aria-current="page"' in lista
-    # O par: na listagem, o "Início" não fica marcado (uma página atual só).
-    assert f'href="{reverse("nucleo:home")}" aria-current="page"' not in lista
+    Entrar e Cadastrar ficam no grupo da conta, mas no desktop aparecem ao lado
+    de Início e Receitas: sem a marca, o menu ficava sem página atual nelas.
+
+    Args:
+        client (Client): cliente HTTP de teste.
+        rota (str): nome da rota aberta.
+    """
+    barra = _barra(client, rota)
+
+    assert f'href="{reverse(rota)}" aria-current="page"' in barra
+    # O par: nenhum outro link do menu fica marcado (uma página atual só).
+    assert barra.count('aria-current="page"') == 1
 
 
 def test_grupo_sua_conta_sem_login(client: Client) -> None:
