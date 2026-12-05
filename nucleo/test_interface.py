@@ -35,9 +35,9 @@ CSS_FONTES = (RAIZ / "static/css/fontes.css").read_text(encoding="utf-8")
 JS_INTERACOES = (RAIZ / "static/js/interacoes.js").read_text(encoding="utf-8")
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Apoio
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _receita_publicada(
     titulo: str = "Bolo de cenoura", categoria: Categoria | None = None
 ) -> Receita:
@@ -161,9 +161,9 @@ class _Ids(HTMLParser):
                 self.descritos.extend(valor.split())
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Botões, capa, movimento e campos: CSS (RF-08, RF-09, RF-10, RF-11, RF-16)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_botao_herda_a_fonte_e_centraliza_o_rotulo() -> None:
     """RF-10: fonte do corpo no <button> e rótulo no meio da caixa."""
     # Sem `font: inherit` o <button> sai em Arial 13 px; sem justify-content, o
@@ -331,9 +331,9 @@ def test_estado_vazio_e_coluna_de_formulario_ficam_centrados() -> None:
     )
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Cartões e lista (RF-02, RF-03, RF-13, RF-17)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_link_da_foto_do_cartao_fica_fora_do_tab_e_do_leitor_de_tela(
     client: Client,
 ) -> None:
@@ -442,9 +442,9 @@ def test_estados_vazios_ficam_no_bloco_centrado(client: Client) -> None:
     assert '<p class="estado-vazio">Nenhuma receita publicada ainda' in home
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Receita e comentários (RF-05, RF-17)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_mensagem_do_comentario_aparece_na_secao_de_comentarios(
     client: Client,
 ) -> None:
@@ -496,9 +496,9 @@ def test_sem_comentarios_o_aviso_segue_o_alinhamento_do_titulo(client: Client) -
     assert "convite-comentar" not in logado
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Entrar e cadastro (RF-07, RF-17)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_cadastro_liga_a_ajuda_aos_campos_e_nao_poe_lista_em_paragrafo(
     client: Client,
 ) -> None:
@@ -526,9 +526,9 @@ def test_entrar_e_cadastro_usam_a_coluna_centrada(client: Client, rota: str) -> 
     assert "cabecalho-pagina pagina-formulario" in html
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Páginas de erro (RF-04)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_404_e_a_pagina_do_projeto_em_portugues(client: Client) -> None:
     """RF-04: com DEBUG=False o Django usa o templates/404.html."""
     resposta = client.get("/isto-nao-existe/")
@@ -635,9 +635,9 @@ def test_falha_de_csrf_mostra_a_pagina_propria_em_portugues() -> None:
     assert "Forbidden" not in html
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Menu do celular (RF-06)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_menu_mobile_leva_o_foco_fecha_com_esc_e_com_clique_fora() -> None:
     """RF-06: o JavaScript tem os três comportamentos de teclado do menu."""
     assert (
@@ -705,9 +705,9 @@ def test_entrar_e_cadastrar_marcados_como_os_links_da_barra() -> None:
     assert '.navbar__acao[aria-current="page"] {' not in celular.group(1)
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Home, ícone e fontes (RF-01, RF-12, RF-14)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_home_fala_de_receitas_e_o_django_fica_por_dentro(client: Client) -> None:
     """RF-01: o h1 é de comida; o Django fica em "Por dentro" (spec 012, RF-09)."""
     html = client.get(reverse("nucleo:home")).content.decode()
@@ -767,9 +767,9 @@ def test_catalogo_tambem_usa_as_fontes_locais() -> None:
     assert "../static/css/fontes.css" in catalogo
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Spec 012, adendo: página da receita e listagem
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _bloco_900() -> str:
     """
     Devolve o corpo da ``@media (min-width: 900px)`` da página da receita.
@@ -818,9 +818,9 @@ def test_pilula_marcada_usa_so_tokens() -> None:
     assert "background: var(--cor-primaria-escura);" in hover
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Spec 012, adendo 2: Entrar, Cadastro e páginas de erro
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_cartao_de_acesso_usa_so_tokens_e_mantem_a_borda() -> None:
     """RF-29, RNF-13: superfície e sombra por token; a borda segue no alto contraste."""
     cartao = _bloco_css(CSS_BASE, ".cartao-acesso")

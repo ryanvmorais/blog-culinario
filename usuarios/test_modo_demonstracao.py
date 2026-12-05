@@ -40,9 +40,9 @@ def _limpar_cache_de_limitacao() -> None:
     cache.clear()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Builders
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _dados_cadastro(**kwargs: Any) -> dict[str, Any]:
     """
     Payload válido para o formulário de cadastro, sobrescrevível por teste.
@@ -75,9 +75,9 @@ def _rodar_comando() -> str:
     return saida.getvalue()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Interruptor (RF-01)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_modo_vem_desligado_sem_a_variavel() -> None:
     """A suíte roda sem ``MODO_DEMONSTRACAO`` no ambiente, então vale o padrão."""
     assert settings.MODO_DEMONSTRACAO is False
@@ -91,9 +91,9 @@ def test_modo_desligado_nao_poe_credenciais_no_contexto(client: Client) -> None:
     assert "conta_demonstracao" not in resposta.context
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Cadastro (RF-02, RF-03, RNF-02, RNF-03)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 @override_settings(MODO_DEMONSTRACAO=True)
 def test_cadastro_mostra_o_aviso_com_o_modo_ligado(client: Client) -> None:
     conteudo = client.get(reverse("usuarios:cadastro")).content.decode()
@@ -141,9 +141,9 @@ def test_cadastro_valido_com_o_modo_desligado_cria_conta(client: Client) -> None
     assert User.objects.filter(username="chef-teste").exists()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Login (RF-04)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 @override_settings(MODO_DEMONSTRACAO=True)
 def test_login_mostra_as_credenciais_com_o_modo_ligado(client: Client) -> None:
     conteudo = client.get(reverse("usuarios:entrar")).content.decode()
@@ -176,9 +176,9 @@ def test_conta_de_demonstracao_entra_com_as_credenciais_da_tela(
     assert "Bem-vindo(a) de volta" in resposta.content.decode()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Comando criar_conta_demonstracao (RF-05, ADR-6)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 @override_settings(MODO_DEMONSTRACAO=True)
 def test_comando_cria_a_conta_sem_staff() -> None:
     saida = _rodar_comando()

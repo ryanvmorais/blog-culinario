@@ -37,9 +37,9 @@ def _limpar_cache_de_limitacao() -> None:
     cache.clear()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Builders
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _leitor_logado(client: Client) -> Receita:
     """
     Cria uma receita publicada e autentica um leitor no ``client``.
@@ -78,9 +78,9 @@ def _comentar(client: Client, receita: Receita, **kwargs: Any) -> str:
     return resposta.content.decode()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Aviso fixo no formulário
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 @override_settings(MODO_DEMONSTRACAO=True)
 def test_aviso_aparece_no_formulario_com_o_modo_ligado(client: Client) -> None:
     receita = _leitor_logado(client)
@@ -106,9 +106,9 @@ def test_sem_aviso_com_o_modo_desligado(client: Client) -> None:
     assert AVISO_FIXO not in conteudo
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Envio
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 @override_settings(MODO_DEMONSTRACAO=True)
 def test_comentario_valido_nao_e_gravado_com_o_modo_ligado(client: Client) -> None:
     receita = _leitor_logado(client)

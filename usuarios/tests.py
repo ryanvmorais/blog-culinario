@@ -35,9 +35,9 @@ def _limpar_cache_de_limitacao() -> None:
     cache.clear()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Builders
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _dados_cadastro(**kwargs: Any) -> dict[str, Any]:
     """
     Payload válido para o formulário de cadastro, sobrescrevível por teste.
@@ -59,9 +59,9 @@ def _dados_cadastro(**kwargs: Any) -> dict[str, Any]:
     return dados
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Cadastro (RF-01, RF-06)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_cadastro_com_dados_validos_cria_e_autentica(client: Client) -> None:
     resposta = client.post(reverse("usuarios:cadastro"), _dados_cadastro(), follow=True)
 
@@ -117,9 +117,9 @@ def test_cadastro_com_username_invalido_segue_recusado(client: Client) -> None:
     assert "formulario__erro" in resposta.content.decode()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Login (RF-02, RF-05, RF-06)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_login_com_credenciais_corretas_autentica(client: Client) -> None:
     User.objects.create_user(username="chef-teste", password="uma-senha-bem-forte-123")
 
@@ -158,9 +158,9 @@ def test_login_redireciona_para_next_apos_autenticar(client: Client) -> None:
     assert resposta["Location"] == "/receitas/"
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Logout (RF-03, RF-06, ADR-2)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_logout_encerra_sessao(client: Client) -> None:
     usuario = User.objects.create_user(
         username="chef-teste", password="uma-senha-bem-forte-123"
@@ -185,9 +185,9 @@ def test_logout_via_get_nao_e_permitido(client: Client) -> None:
     assert resposta.status_code == 405
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Limite de tentativas de login (spec 006, RF-01, RF-03, RNF-02)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_login_bloqueia_a_partir_da_sexta_tentativa_no_mesmo_ip(client: Client) -> None:
     """5 tentativas consomem o limite; a 6ª é bloqueada antes de checar a senha."""
     User.objects.create_user(username="chef-teste", password="uma-senha-bem-forte-123")
@@ -251,9 +251,9 @@ def test_limite_excedido_expira_apos_a_janela(
     assert limite_excedido(request, "teste-janela", 3, 60) is False
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Limite de envios do cadastro (spec 006, adendo, RF-05)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize("modo_demonstracao", [False, True])
@@ -287,9 +287,9 @@ def test_cadastro_esgotado_nao_recusa_o_login(client: Client) -> None:
     assert resposta.wsgi_request.user.is_authenticated
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Navbar reflete autenticação (RF-04)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_navbar_mostra_entrar_para_anonimo(client: Client) -> None:
     resposta = client.get(reverse("nucleo:home"))
 

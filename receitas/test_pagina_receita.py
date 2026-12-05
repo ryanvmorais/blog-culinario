@@ -39,9 +39,9 @@ def _partes(texto: str) -> list[TrechoDoPreparo]:
     return Receita(modo_de_preparo=texto).partes_do_preparo()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # RF-22 — passos numerados, sem banco
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_paragrafos_numerados_viram_um_grupo_de_passos_sem_o_numero() -> None:
     """Parágrafos com "1." ou "1)" formam um grupo, sem o número digitado (RF-22)."""
     partes = _partes("1. Preaqueça o forno.\n\n2) Misture tudo.\n\n3. Asse.")
@@ -170,9 +170,9 @@ def test_dividir_nao_muda_o_texto_do_campo() -> None:
     assert receita.modo_de_preparo == texto
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Página da receita, pelo Client
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _pagina(client: Client, receita: Receita) -> str:
     """
     Abre a página de uma receita e devolve o HTML.

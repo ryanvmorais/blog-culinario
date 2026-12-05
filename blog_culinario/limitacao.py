@@ -107,18 +107,18 @@ def limite_excedido(
         rejeitada); False se a tentativa foi contabilizada normalmente.
     """
     rede = _identificador_de_rede(ip_do_visitante(request))
-    cache_key = f"{_PREFIXO_CACHE}:{chave}:{rede}"
+    chave_cache = f"{_PREFIXO_CACHE}:{chave}:{rede}"
 
     # add() só cria o contador se ele ainda não existir, e o incr() mantém a
     # validade dele: a janela começa na primeira tentativa e não reinicia. Cada
     # pedido recebe do incr() atômico um número só seu, então no máximo
     # `limite` pedidos passam na janela, mesmo chegando juntos (spec 011, RF-08).
-    cache.add(cache_key, 0, timeout=janela_segundos)
+    cache.add(chave_cache, 0, timeout=janela_segundos)
     try:
-        tentativas = cache.incr(cache_key)
+        tentativas = cache.incr(chave_cache)
     except ValueError:  # o contador expirou entre o add() e o incr()
-        cache.add(cache_key, 0, timeout=janela_segundos)
-        tentativas = cache.incr(cache_key)
+        cache.add(chave_cache, 0, timeout=janela_segundos)
+        tentativas = cache.incr(chave_cache)
 
     # O mesmo número único por pedido marca a primeira recusa da janela: só um
     # pedido vê `limite + 1`, então o log ganha uma linha por janela, e não uma

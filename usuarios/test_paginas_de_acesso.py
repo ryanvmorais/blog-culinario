@@ -36,9 +36,9 @@ def _limpar_cache_de_limitacao() -> None:
     cache.clear()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Apoio
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _rotulos(html: str) -> list[str]:
     """
     Devolve o texto de cada ``<label>`` da página, sem tags e espaços extras.
@@ -53,9 +53,9 @@ def _rotulos(html: str) -> list[str]:
     return [" ".join(re.sub(r"<[^>]+>", " ", r).split()) for r in rotulos]
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Cartão (RF-29)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 @pytest.mark.parametrize(
     ("rota", "titulo", "troca"),
     [
@@ -75,9 +75,9 @@ def test_pagina_de_acesso_fica_num_cartao(
     assert f'<p class="cartao-acesso__troca">{troca}' in cartao
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Rótulos (RF-30)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_entrar_tem_rotulos_sem_dois_pontos(client: Client) -> None:
     """RF-30."""
     html = client.get(reverse("usuarios:entrar")).content.decode()
@@ -120,9 +120,9 @@ def test_rotulo_do_comentario_tambem_fica_sem_dois_pontos(client: Client) -> Non
     assert not [r for r in _rotulos(html) if r.endswith(":")]
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Regras de senha (RF-31)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_regras_de_senha_aparecem_numa_frase_ligada_ao_campo(client: Client) -> None:
     """RF-31, RNF-14: a frase é a ajuda que o leitor de tela lê com o campo."""
     html = client.get(reverse("usuarios:cadastro")).content.decode()
@@ -182,9 +182,9 @@ def test_senha_fora_da_regra_segue_recusada(client: Client) -> None:
     assert 'class="formulario__erro"' in html
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Foco e erros para leitor de tela (achados do teste com NVDA)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _campo(html: str, nome: str) -> str:
     """
     Devolve a tag ``<input>`` de um campo.

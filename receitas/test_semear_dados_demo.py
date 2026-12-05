@@ -117,9 +117,9 @@ def _demo(settings: LazySettings, tmp_path: Path) -> None:
     settings.MEDIA_ROOT = tmp_path
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Builders
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _configuracao(perfil: str) -> dict[str, Any]:
     """
     Lê a configuração do Lighthouse CI de um perfil.
@@ -149,9 +149,9 @@ def _caminhos(perfil: str) -> list[str]:
     return [re.sub(r"^https?://[^/]+", "", url) for url in urls]
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # O comando
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_recusa_rodar_com_debug_desligado() -> None:
     """Dado ``DEBUG=False``, o comando para antes de criar qualquer coisa."""
     with pytest.raises(CommandError, match="DEBUG=True"):
@@ -182,9 +182,9 @@ def test_rodar_duas_vezes_nao_duplica_nada() -> None:
     assert Comentario.objects.count() == comentarios
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # A configuração do Lighthouse
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 @pytest.mark.usefixtures("_demo")
 @pytest.mark.parametrize("perfil", ["mobile", "desktop"])
 def test_toda_url_auditada_responde_200(perfil: str, client: Client) -> None:

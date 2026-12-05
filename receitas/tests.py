@@ -54,9 +54,9 @@ def _limpar_cache_de_limitacao() -> None:
     cache.clear()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Builders
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _categoria(**kwargs: Any) -> Categoria:
     """
     Cria uma Categoria com defaults sensatos, sobrescrevíveis por teste.
@@ -156,9 +156,9 @@ def _carimbo_valido(segundos_atras: float = 5) -> str:
     return signing.dumps(time.time() - segundos_atras, salt=_ASSINATURA_SALT)
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Slug único (RF-01, RF-02)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_categoria_gera_slug_a_partir_do_nome() -> None:
     categoria = _categoria(nome="Pratos Rápidos")
     assert categoria.slug == "pratos-rapidos"
@@ -199,9 +199,9 @@ def test_salvar_de_novo_mantem_o_slug() -> None:
     )
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Relacionamentos e defaults (RF-03, RNF-01)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_receita_nasce_como_rascunho_com_timestamps() -> None:
     receita = _receita()
 
@@ -242,9 +242,9 @@ def test_excluir_autor_preserva_a_receita_sem_autor() -> None:
     assert receita.autor is None
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Categorias com receitas publicadas (spec 012, RF-06, ADR-2)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_com_receitas_publicadas_conta_so_as_publicadas() -> None:
     massas = _categoria(nome="Massas")
     _receita(categoria=massas, publicado=True)
@@ -279,9 +279,9 @@ def test_com_receitas_publicadas_ordena_pela_contagem_e_pelo_nome() -> None:
     assert nomes == ["Sobremesas", "Lanches", "Massas"]
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Validação de imagem de capa (RF-04)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_imagem_no_limite_de_5_mb_e_aceita() -> None:
     """5 MB exatos passam: o teto é inclusivo (o par do teste de um byte acima)."""
     capa = SimpleUploadedFile(
@@ -343,9 +343,9 @@ def test_receita_sem_imagem_e_valida() -> None:
     receita.full_clean()  # não deve levantar
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Admin (RF-05)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_listagens_do_admin_respondem_200(client: Client) -> None:
     staff = User.objects.create_user(
         username="admin-teste",
@@ -364,9 +364,9 @@ def test_listagens_do_admin_respondem_200(client: Client) -> None:
         assert resposta.status_code == 200
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Listagem pública (RF-01, RF-02, RNF-01)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_listagem_mostra_somente_publicadas(client: Client) -> None:
     publicada = _receita(titulo="Receita publicada", publicado=True)
     _receita(titulo="Receita rascunho", publicado=False)
@@ -430,9 +430,9 @@ def test_listagem_nao_tem_n_mais_1_com_tags(
         client.get(reverse("receitas:lista"))
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Busca e filtros (RF-01 a RF-06, RNF-02)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_busca_por_titulo_encontra_receita(client: Client) -> None:
     """O termo "cenoura" só aparece no título (o par do teste por ingrediente)."""
     receita = _receita(
@@ -618,9 +618,9 @@ def test_paginacao_preserva_filtro_de_categoria_na_querystring(client: Client) -
     assert f'href="?page=1&categoria={categoria.slug}"' in anterior
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Detalhe público (RF-03, RF-04)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_detalhe_receita_publicada_retorna_200_com_campos(client: Client) -> None:
     receita = _receita(publicado=True)
 
@@ -655,9 +655,9 @@ def test_detalhe_sem_autor_nao_quebra(client: Client) -> None:
     assert "Autor removido" in resposta.content.decode()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Modelo Comentario (RF-01)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_comentario_criado_com_os_campos_esperados() -> None:
     comentario = _comentario(texto="Muito bom!")
 
@@ -689,9 +689,9 @@ def test_excluir_autor_do_comentario_preserva_o_comentario() -> None:
     assert comentario.autor is None
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Exibição de comentários (RF-02)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_comentario_aprovado_aparece_na_pagina(client: Client) -> None:
     receita = _receita(publicado=True)
     comentario = _comentario(receita=receita, texto="Comentário visível")
@@ -738,9 +738,9 @@ def test_comentario_sem_autor_mostra_usuario_removido(client: Client) -> None:
     assert "Usuário removido" in resposta.content.decode()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Formulário condicional por autenticação (RF-03)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_formulario_de_comentario_aparece_para_autenticado(client: Client) -> None:
     receita = _receita(publicado=True)
     autor = User.objects.create_user(username="leitor", password="senha-forte-123")
@@ -766,9 +766,9 @@ def test_convite_de_login_aparece_para_anonimo(client: Client) -> None:
     assert url_esperada in conteudo
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Criação de comentário (RF-04, RF-05)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_post_valido_cria_comentario_e_redireciona(client: Client) -> None:
     receita = _receita(publicado=True)
     autor = User.objects.create_user(username="leitor", password="senha-forte-123")
@@ -820,9 +820,9 @@ def test_post_com_texto_vazio_nao_cria_comentario(client: Client) -> None:
     ) in resposta.content.decode()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Tamanho máximo do comentário (adendo, RF-08)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _comentar(client: Client, receita: Receita, texto: str) -> str:
     """
     Envia um comentário como um leitor logado e devolve a página final.
@@ -877,9 +877,9 @@ def test_comentario_longo_demais_e_recusado(
     assert "O comentário pode ter até 2.000 caracteres." in html
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Login obrigatório para comentar (RF-06)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_post_anonimo_redireciona_para_login_com_next_da_receita(
     client: Client,
 ) -> None:
@@ -914,9 +914,9 @@ def test_login_apos_redirect_volta_para_a_receita(client: Client) -> None:
     assert resposta_login["Location"] == url_receita
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Limite de comentários por IP (spec 006, RF-02, RNF-02)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_bloqueia_a_partir_do_sexto_comentario_no_mesmo_ip(client: Client) -> None:
     """5 comentários consomem o limite; o 6º não é persistido."""
     receita = _receita(publicado=True)
@@ -974,9 +974,9 @@ def test_dois_ips_nao_compartilham_o_limite_de_comentarios(client: Client) -> No
     assert Comentario.objects.filter(texto="Comentário de outro IP").exists()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Honeypot e time-trap (spec 007, RF-01, RF-02, RF-03, RNF-03)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_honeypot_preenchido_nao_cria_comentario_mas_finge_sucesso(
     client: Client,
 ) -> None:
@@ -1176,9 +1176,9 @@ def test_envio_bloqueado_por_antibot_nao_consome_o_limite_de_taxa(
     ).exists()
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Moderação no admin (RF-07)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_listagem_do_admin_de_comentarios_responde_200(client: Client) -> None:
     staff = User.objects.create_user(
         username="admin-teste",

@@ -29,9 +29,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 CSS_BASE = (RAIZ / "static/css/base.css").read_text(encoding="utf-8")
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Apoio
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _receita(categoria: Categoria, publicado: bool = True) -> Receita:
     """
     Cria uma receita mínima numa categoria.
@@ -86,9 +86,9 @@ def _bloco_css(seletor: str) -> str:
     return achado.group(1)
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Rodapé em colunas (RF-12)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_rodape_tem_as_colunas_com_regioes_de_navegacao(client: Client) -> None:
     _receita(Categoria.objects.create(nome="Massas"))
 
@@ -159,9 +159,9 @@ def test_copyright_centrado_abaixo_das_colunas(client: Client) -> None:
     assert "border-top:" in base
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Páginas de erro (RF-13)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def test_paginas_de_erro_ficam_com_o_rodape_de_uma_linha() -> None:
     """O rodapé de uma linha não chama a tag das categorias nem lê a sessão."""
     # Com uma categoria publicada, a tag das categorias desenharia a coluna: sem
@@ -176,9 +176,9 @@ def test_paginas_de_erro_ficam_com_o_rodape_de_uma_linha() -> None:
         assert "Massas" not in html
 
 
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Menu do celular (RF-14 a RF-17)
-# -----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 def _barra(client: Client, rota: str = "receitas:lista") -> str:
     """
     A barra do site numa página.
