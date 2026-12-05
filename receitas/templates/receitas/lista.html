@@ -6,16 +6,21 @@
 {% block content %}
   <section class="container lista-cabecalho">
     <h1>Receitas</h1>
-    {% if receitas and filtro_ativo %}
+    {% comment %}
+      Com filtro, a abertura diz o resultado (spec 008, RF-13). Sem resultado,
+      ela some: o estado vazio abaixo já dá a notícia, e "todas as receitas"
+      acima dele contradizia o "nenhuma receita encontrada".
+    {% endcomment %}
+    {% if not filtro_ativo %}
+      <p>Todas as receitas publicadas, da mais recente para a mais antiga.</p>
+    {% elif receitas %}
       <p>
         {{ paginator.count }} receita{{ paginator.count|pluralize }}
         {% if categoria_nome %}em <strong>{{ categoria_nome }}</strong>{% endif %}
         {% if tag_nome %}com a tag <strong>{{ tag_nome }}</strong>{% endif %}
-        {% if termo_busca %}para <strong>"{{ termo_busca }}"</strong>{% endif %}
+        {% if termo_busca %}para <strong>“{{ termo_busca }}”</strong>{% endif %}
         &middot; <a href="{% url 'receitas:lista' %}">Limpar filtro</a>
       </p>
-    {% else %}
-      <p>Todas as receitas publicadas, da mais recente para a mais antiga.</p>
     {% endif %}
 
     {# O desenho da busca da home; os ocultos mantêm o filtro ativo (spec 003, RF-07; spec 012, adendo, RF-25). #}
@@ -79,7 +84,7 @@
     {% elif termo_busca or categoria_selecionada or tag_selecionada %}
       <p class="estado-vazio">
         Nenhuma receita encontrada
-        {% if termo_busca %}para "{{ termo_busca }}"{% endif %}.
+        {% if termo_busca %}para “{{ termo_busca }}”{% endif %}.
         <a href="{% url 'receitas:lista' %}">Ver todas as receitas</a>
       </p>
     {% else %}
