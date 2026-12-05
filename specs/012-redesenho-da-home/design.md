@@ -891,3 +891,52 @@ levou a correções de acessibilidade, num PR de correção, sem requisito novo:
 
 Conferido de novo com o NVDA nas mesmas cenas e com o axe-core 4.14.0 (zero violações em Entrar,
 Cadastro, listagem, receita e home, a 390 e 1280 px, nos dois temas).
+
+## Adendo 3 (2026-12-05): página atual em Entrar e Cadastrar
+
+> Status do adendo 3: concluído (2026-12-05). Acrescenta o desenho dos RF-34 e RF-35, sem ADR
+> novo.
+
+### Visão geral da abordagem do adendo 3
+
+Entrar e Cadastrar recebem no `navbar.html` a mesma comparação dos links: o
+`request.resolver_match.view_name` contra `usuarios:entrar` e `usuarios:cadastro`. No `base.css`,
+o seletor `.navbar__acao[aria-current="page"]` entra na regra da página atual da barra. No bloco
+do celular, `.navbar__acao--principal[aria-current="page"]` devolve ao Cadastrar o
+`--cor-texto-invertido`: a cor da regra da barra, `--cor-primaria`, é a mesma do fundo dele.
+Nenhum token, view ou URL muda.
+
+### Layout de módulos do adendo 3
+
+| Arquivo | O que muda |
+| --- | --- |
+| `templates/includes/navbar.html` | `aria-current="page"` em Entrar e Cadastrar (RF-34) |
+| `static/css/base.css` | A regra da barra com `.navbar__acao` e o texto do Cadastrar no painel (RF-34) |
+| `nucleo/test_menu_e_rodape.py`, `nucleo/test_interface.py` | Testes do RF-35 |
+
+### Impacto no código existente do adendo 3
+
+- **`nucleo/test_menu_e_rodape.py`:** o teste da página atual de Início e Receitas vira um teste
+  com as quatro páginas do menu, que confere também que só um link fica marcado.
+
+### Estratégia de testes do adendo 3
+
+- **Integração, com o `Client`:** o menu de cada página do menu, com o próprio link marcado e um
+  `aria-current` só.
+- **CSS lido do arquivo:** o seletor das ações na regra da barra e a cor do Cadastrar no painel.
+- **No navegador** (fora da suíte, registrado nas notas): cor, fundo e sublinhado do item marcado
+  e axe-core, a 390 e 1280 px, nos dois temas.
+
+### Desvios do adendo 3
+
+Nenhum.
+
+### Notas de implementação do adendo 3
+
+- **Suíte:** 603 testes; os dois testes novos foram vistos falhando antes da correção (Entrar,
+  Cadastro e o CSS).
+- **Navegador real** (Chrome, servidor de desenvolvimento): em Entrar e em Cadastro, a 390 e 1280
+  px e nos dois temas, um item marcado só, sublinhado, com a cor primária no desktop e no Entrar
+  do painel, e o Cadastrar do painel com o texto invertido sobre o fundo primário.
+- **axe-core:** zero violações nas 8 combinações (2 páginas, 2 larguras, 2 temas), com o painel
+  aberto no celular.

@@ -812,3 +812,55 @@ senha.
 - CSS (`nucleo/test_interface.py`): o cartão só com tokens e com borda, a coluna que soma o
   respiro do cartão e a coluna flexível das páginas de erro, com o `<body class="pagina-erro">` nas
   cinco.
+
+## Adendo 3 (2026-12-05): página atual em Entrar e Cadastrar
+
+> Status do adendo 3: concluído (2026-12-05). O texto acima fica como está; o adendo 3 acrescenta
+> requisitos, com a numeração continuando a dele, e amplia a marca da página atual do RF-16, que
+> valia só para Início e Receitas.
+
+**Contexto.** O RF-16 marca a página atual só nos links Início e Receitas, porque Entrar e
+Cadastrar são ações da conta. No painel do celular, a diferença se vê: o grupo "Sua conta" vem
+abaixo de uma linha, com rótulo. No desktop, não: os quatro itens ficam lado a lado, com o mesmo
+visual, e em Entrar e em Cadastro o menu não marca nenhuma página.
+
+**Objetivo do adendo 3.**
+
+- Marcar a página atual em Entrar e em Cadastro, como nas outras páginas do menu.
+
+**Não-objetivos do adendo 3.**
+
+- **Ordem, texto e grupos do menu:** ficam como estão; Entrar e Cadastrar continuam em "Sua
+  conta".
+- **Sair:** com login, é um botão de formulário, não uma página, e continua sem marca.
+
+**Persona do adendo 3.**
+
+- Como **visitante que vai criar a conta**, quero ver no menu em que página estou, como nas
+  outras.
+
+### RF-34 — Entrar e Cadastrar marcam a página atual
+
+- **Given** um visitante não autenticado em Entrar ou em Cadastro
+  **When** a página abre
+  **Then** o link da página aberta leva `aria-current="page"`, e nenhum outro link do menu
+  **And** no desktop, ele tem a cor e o sublinhado de Início e Receitas
+  **And** no painel do celular, o botão fica sublinhado, e o Cadastrar, preenchido, mantém o
+  texto claro.
+
+### RF-35 — A suíte cobre o adendo 3
+
+- Menu (`nucleo/test_menu_e_rodape.py`): na home, na listagem, em Entrar e em Cadastro, o
+  próprio link marcado e um `aria-current` só no menu.
+- CSS (`nucleo/test_interface.py`): Entrar e Cadastrar na regra da página atual da barra, e o
+  Cadastrar marcado com o texto invertido no painel.
+
+**Perguntas em aberto do adendo 3:** nenhuma.
+
+**Decisões resolvidas do adendo 3:**
+
+1. **Adendo à 012, sem protótipo** (decisão do mantenedor, 2026-12-05): a mudança estende a
+   marca que a 012 já desenhou, sem elemento novo.
+2. **No painel, sublinhado em vez de negrito** (decisão de projeto, 2026-12-05): os botões da
+   conta já têm peso 600, e o 700 dos links mal se distinguiria; o sublinhado é o mesmo da barra
+   e continua visível no alto contraste do Windows.
