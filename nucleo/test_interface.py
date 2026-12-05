@@ -228,6 +228,26 @@ def test_movimento_reduzido_desliga_rolagem_suave_e_elevacao() -> None:
     assert "transform: none;" in bloco
 
 
+def test_categoria_ativa_continua_marcada_no_alto_contraste() -> None:
+    """
+    No alto contraste do Windows, a pílula filtrada usa as cores de seleção.
+
+    O modo apaga os fundos, e a pílula ativa, marcada só pelo fundo terracota,
+    ficava igual às outras. O ``forced-color-adjust: none`` impede o navegador
+    de trocar também o ``Highlight``.
+    """
+    achado = re.search(
+        r"@media \(forced-colors: active\) \{(.*?)\n\}", CSS_BASE, re.DOTALL
+    )
+    assert achado, "bloco forced-colors ausente"
+    bloco = achado.group(1)
+
+    assert '.pilula[aria-current="page"]' in bloco
+    assert "forced-color-adjust: none;" in bloco
+    assert "background: Highlight;" in bloco
+    assert "color: HighlightText;" in bloco
+
+
 def test_borda_dos_campos_tem_contraste_de_3_para_1() -> None:
     """RF-08: borda de componente de interface pede 3:1 (WCAG 1.4.11)."""
     borda = _token(CSS_TOKENS, "--cor-borda-campo")
