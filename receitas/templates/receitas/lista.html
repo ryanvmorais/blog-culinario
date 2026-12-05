@@ -18,7 +18,7 @@
         {{ paginator.count }} receita{{ paginator.count|pluralize }}
         {% if categoria_nome %}em <strong>{{ categoria_nome }}</strong>{% endif %}
         {% if tag_nome %}com a tag <strong>{{ tag_nome }}</strong>{% endif %}
-        {% if termo_busca %}para <strong>“{{ termo_busca }}”</strong>{% endif %}
+        {% if termo_busca %}para <strong>&ldquo;{{ termo_busca }}&rdquo;</strong>{% endif %}
         &middot; <a href="{% url 'receitas:lista' %}">Limpar filtro</a>
       </p>
     {% endif %}
@@ -84,7 +84,7 @@
     {% elif termo_busca or categoria_selecionada or tag_selecionada %}
       <p class="estado-vazio">
         Nenhuma receita encontrada
-        {% if termo_busca %}para “{{ termo_busca }}”{% endif %}.
+        {% if termo_busca %}para &ldquo;{{ termo_busca }}&rdquo;{% endif %}.
         <a href="{% url 'receitas:lista' %}">Ver todas as receitas</a>
       </p>
     {% else %}
