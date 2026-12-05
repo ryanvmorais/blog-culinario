@@ -677,6 +677,34 @@ def test_pagina_atual_sublinhada_na_barra_e_em_negrito_no_painel() -> None:
     assert "text-decoration: none;" in painel.group(1)
 
 
+def test_entrar_e_cadastrar_marcados_como_os_links_da_barra() -> None:
+    """
+    Entrar e Cadastrar marcam a página atual como Início e Receitas (RF-34).
+
+    Na barra, a regra é a mesma dos links. No painel, as duas ações são links com
+    cara de botão e ficam com o sublinhado; o Cadastrar, preenchido de
+    ``--cor-primaria``, volta ao texto invertido, senão o rótulo sumiria no fundo
+    da mesma cor.
+    """
+    assert re.search(
+        r'(?m)^\.navbar__acao\[aria-current="page"\],\n'
+        r'\.navbar__links a\[aria-current="page"\] \{',
+        CSS_BASE,
+    ), "Entrar e Cadastrar fora da regra da página atual da barra"
+    celular = re.search(r"@media \(max-width: 720px\) \{(.*?)\n\}", CSS_BASE, re.DOTALL)
+    assert celular, "bloco do celular ausente"
+    principal = re.search(
+        r'\.navbar__acao--principal\[aria-current="page"\] \{(.*?)\}',
+        celular.group(1),
+        re.DOTALL,
+    )
+
+    assert principal, "Cadastrar marcado sem o texto invertido no painel"
+    assert "color: var(--cor-texto-invertido);" in principal.group(1)
+    # O par: no painel, o Entrar marcado não perde o sublinhado da barra.
+    assert '.navbar__acao[aria-current="page"] {' not in celular.group(1)
+
+
 # -----------------------------------------------------------------------------
 # Home, ícone e fontes (RF-01, RF-12, RF-14)
 # -----------------------------------------------------------------------------
