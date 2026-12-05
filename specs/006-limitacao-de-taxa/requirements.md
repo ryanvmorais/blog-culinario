@@ -43,6 +43,8 @@ dependência nova, usando o backend de cache já disponível no projeto.
 - CAPTCHA ou verificação humana adicional.
 - Rate limiting distribuído entre múltiplos processos/workers via Redis —
   fora de escopo enquanto o deploy (PythonAnywhere) não exigir isso.
+  **Superseded by** 011-hospedagem, ADR-4 (cache em arquivo com `add()` e `incr()`
+  atômicos entre workers, sem Redis).
 
 ## Personas
 
@@ -104,6 +106,8 @@ cada tentativa.
   reverso, dependendo de como o PythonAnywhere expõe a requisição
   (`X-Forwarded-For`) — decisão adiada para a spec de deploy, quando a
   infraestrutura real estiver definida.
+  **Superseded by** 011-hospedagem, ADR-5 (o IP real vem do `CF-Connecting-IP`,
+  com a trava de origem ligada).
 
 ## Testes
 

@@ -78,8 +78,9 @@ ficaram como esqueleto de propósito, esperando as specs 001 e 004.
 ### Design system (`static/css/tokens.css` + `base.css` + `interacoes.js`)
 
 Paleta terracota/creme/verde sálvia (identidade "culinária"), tipografia
-Fraunces (títulos) + Inter (corpo) via Google Fonts, espaçamento/raio/sombra
-como custom properties. `base.css` implementa reset mínimo, layout
+Fraunces (títulos) + Inter (corpo) via Google Fonts (**Superseded by**
+008-correcoes-de-interface, ADR-4: fontes hospedadas em `static/fonts/`),
+espaçamento/raio/sombra como custom properties. `base.css` implementa reset mínimo, layout
 (`.container`, `.grade-receitas`), navbar sticky com menu mobile
 (`interacoes.js` alterna a classe via JS vanilla), hero, cartão de receita
 (componente reaproveitado pelas specs seguintes), botões e rodapé —
@@ -127,7 +128,8 @@ dos topics e da descrição para encontrar o projeto.
 **Decisão.** SQLite em todos os ambientes, inclusive produção.
 **Alternativas.** PostgreSQL (mais realista para "produção de verdade").
 **Porquê.** Zero configuração para quem clona o repo para estudar, e é o
-banco suportado sem custo extra no plano gratuito do PythonAnywhere — as
+banco suportado sem custo extra no plano gratuito do PythonAnywhere (hoje a
+Railway, spec 011, com o SQLite num volume) — as
 duas motivações apontam pra mesma escolha.
 **Trade-off.** Não ensina a operar um banco cliente-servidor; aceitável
 dado que o foco pedagógico é Django, não administração de banco de dados.
@@ -159,6 +161,8 @@ normal passou a valer sem exceção.
 aceitável justamente por ser o ponto zero do repositório.
 
 ### ADR-5 — Deploy adiado para o PythonAnywhere, não executado agora
+
+**Superseded by** 011-hospedagem (deploy na Railway).
 
 **Decisão.** `settings/prod.py` já prepara `ALLOWED_HOSTS` para
 `*.pythonanywhere.com` e hardening HTTPS, mas nenhum deploy real
