@@ -228,6 +228,25 @@ def test_movimento_reduzido_desliga_rolagem_suave_e_elevacao() -> None:
     assert "transform: none;" in bloco
 
 
+def test_titulos_e_paragrafos_nao_terminam_com_palavra_sozinha() -> None:
+    """
+    Títulos, parágrafos e itens de lista usam ``text-wrap: pretty``.
+
+    Sem ele, "chocolate" ficava sozinho na última linha do título da receita.
+    No celular, os títulos usam ``balance``, que divide a coluna estreita em
+    linhas de largura parecida.
+    """
+    celular = re.search(r"@media \(max-width: 720px\) \{(.*?)\n\}", CSS_BASE, re.DOTALL)
+    assert celular, "bloco do celular ausente"
+
+    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "h1,\nh2,\nh3,\nh4")
+    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "p")
+    assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "li")
+    assert re.search(
+        r"h4 \{\s*text-wrap: balance;\s*\}", celular.group(1)
+    ), "títulos sem balance no celular"
+
+
 def test_borda_dos_campos_tem_contraste_de_3_para_1() -> None:
     """RF-08: borda de componente de interface pede 3:1 (WCAG 1.4.11)."""
     borda = _token(CSS_TOKENS, "--cor-borda-campo")
@@ -582,6 +601,30 @@ def test_menu_mobile_leva_o_foco_fecha_com_esc_e_com_clique_fora() -> None:
     assert "fecharMenu({ devolverFoco: true });" in JS_INTERACOES
     assert "!barra.contains(evento.target)" in JS_INTERACOES
     assert "fecharMenu({ devolverFoco: false });" in JS_INTERACOES
+
+
+def test_pagina_atual_sublinhada_na_barra_e_em_negrito_no_painel() -> None:
+    """
+    A barra do desktop marca a página atual com cor e sublinhado.
+
+    Sem a regra, os quatro links do desktop ficavam iguais. O negrito do painel
+    empurraria os links da barra a cada troca de página, por isso ele fica só no
+    celular, que tira o sublinhado.
+    """
+    barra = _bloco_css(CSS_BASE, '.navbar__links a[aria-current="page"]')
+    celular = re.search(r"@media \(max-width: 720px\) \{(.*?)\n\}", CSS_BASE, re.DOTALL)
+    assert celular, "bloco do celular ausente"
+    painel = re.search(
+        r'\.navbar__links a\[aria-current="page"\] \{(.*?)\}',
+        celular.group(1),
+        re.DOTALL,
+    )
+    assert painel, "regra da página atual no painel ausente"
+
+    assert "text-decoration: underline;" in barra
+    assert "font-weight" not in barra
+    assert "font-weight: 700;" in painel.group(1)
+    assert "text-decoration: none;" in painel.group(1)
 
 
 # -----------------------------------------------------------------------------
