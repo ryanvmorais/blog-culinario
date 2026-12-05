@@ -4,9 +4,9 @@ Testes de que o repositório fala com quem o clonou, não com o mantenedor.
 Tudo o que é versionado é lido por quem clona o projeto: o nome do mantenedor
 fica restrito à autoria (``LICENSE``); o ``CLAUDE.md`` e as specs descrevem o
 projeto sem apontar para skills pessoais; e nenhum arquivo cita pasta que só
-existe na máquina de quem o escreveu nem link de sessão do Claude. Os testes
-varrem o texto dos arquivos versionados e falham quando uma dessas referências
-volta.
+existe na máquina de quem o escreveu, link de sessão do Claude nem nota da
+memória dele. Os testes varrem o texto dos arquivos versionados e falham
+quando uma dessas referências volta.
 
 Estratégia de isolamento: só a lista de arquivos do Git (``git ls-files``) e o
 texto deles são lidos, sem banco nem cliente HTTP. Sem o Git instalado ou fora
@@ -56,6 +56,13 @@ SO_NA_MAQUINA = re.compile(
     r"|[A-Za-z]:[/\\]+Users[/\\]+ryanv\b|/home/ryan[a-z]*\b|orientacoes-pessoais"
     r"|claude\.ai/(?:code/)?artifacts?/",
     re.IGNORECASE,
+)
+
+# Nota da memória do Claude: wikilink com hífen ("[[blog-decisoes]]") ou caminho
+# "memory/<nome>". Um "[[tool.mypy.overrides]]" do TOML (sem hífen, com ponto) e
+# um "in-memory/" (hífen antes) não casam.
+LINK_MEMORIA = re.compile(
+    r"\[\[[a-z0-9]+(?:-[a-z0-9]+)+\]\]|(?<![\w/-])memory/[a-z0-9]+(?:-[a-z0-9]+)+"
 )
 
 # Este arquivo cita os padrões para testá-los.
@@ -176,6 +183,27 @@ def test_padrao_da_maquina_deixa_passar_caminho_de_exemplo(texto: str) -> None:
     assert not SO_NA_MAQUINA.search(texto)
 
 
+@pytest.mark.parametrize(
+    "texto",
+    ["veja [[blog-culinario-decisoes]]", "em memory/lacunas-conhecidas.md"],
+)
+def test_padrao_da_memoria_acusa_a_nota(texto: str) -> None:
+    assert LINK_MEMORIA.search(texto)
+
+
+@pytest.mark.parametrize(
+    "texto",
+    [
+        "[[tool.mypy.overrides]]",
+        "[[entry]]",
+        "cache in-memory/rapido-demais",
+        "memory/notas",
+    ],
+)
+def test_padrao_da_memoria_deixa_passar_toml_e_caminho_comum(texto: str) -> None:
+    assert not LINK_MEMORIA.search(texto)
+
+
 def test_padrao_do_nome_acusa_so_a_palavra_inteira() -> None:
     assert NOME.search("escrito por Ryan.")
     assert not NOME.search("github.com/ryanvmorais")
@@ -223,10 +251,11 @@ def test_claude_md_e_specs_nao_apontam_para_skills_pessoais(
 def test_nenhum_arquivo_cita_a_maquina_ou_a_sessao(
     versionados: dict[str, str],
 ) -> None:
-    """Nenhum arquivo cita pasta da máquina do mantenedor nem link de sessão."""
+    """Nenhum arquivo cita pasta da máquina, link de sessão nem nota da memória."""
     com_maquina = sorted(
         caminho
         for caminho, texto in versionados.items()
-        if caminho not in COM_MAQUINA_PERMITIDA and SO_NA_MAQUINA.search(texto)
+        if caminho not in COM_MAQUINA_PERMITIDA
+        and (SO_NA_MAQUINA.search(texto) or LINK_MEMORIA.search(texto))
     )
     assert com_maquina == []
