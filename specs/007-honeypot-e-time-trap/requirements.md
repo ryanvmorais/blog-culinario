@@ -116,8 +116,8 @@ que o bot não aprenda que foi filtrado.
 - Tempo mínimo exato do time-trap (proposta: 2 segundos) — ajustável se
   se mostrar baixo/alto demais na prática.
 - Onde carimbar o tempo de renderização: campo hidden com timestamp
-  assinado (`django.core.signing`) vs. entrada no cache por sessão — a
-  decidir no design.
+  assinado (`django.core.signing`) vs. entrada no cache por sessão;
+  decidido no design (ADR-2: carimbo assinado, sem estado no servidor).
 
 ## Testes
 

@@ -201,8 +201,7 @@ qualquer comentário aparecer.
 o principal vetor de spam anônimo já está fechado. Para um blog de baixo
 volume, exigir aprovação prévia de **todo** comentário criaria atrito sem
 benefício proporcional; a extensão de segurança mais completa (rate
-limiting, revisão de conteúdo) já está prevista na auditoria de segurança
-do roadmap, não nesta spec.
+limiting) fica nas specs 006 e 007, não nesta spec.
 **Trade-off.** Um comentário inadequado fica visível até o admin agir —
 aceitável dado o volume esperado e o público (usuários autenticados).
 

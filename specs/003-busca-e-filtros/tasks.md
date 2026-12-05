@@ -40,6 +40,6 @@ origin: concepcao
 O primeiro teste de combinação busca+categoria (`test_busca_e_categoria_combinam_com_e_logico`)
 falhou na primeira execução: o builder `_receita()` tem "cenoura" no
 `ingredientes` default, então uma receita de controle ("Bolo de chocolate")
-também batia na busca por "cenoura" sem eu ter notado. Corrigido
+também batia na busca por "cenoura", o que passou despercebido. Corrigido
 sobrescrevendo `ingredientes` explicitamente nas receitas de controle do
 teste — não é um bug do código de produção, só do dado de teste.

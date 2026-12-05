@@ -38,9 +38,9 @@ próxima spec (comentários em receitas, que exige usuário autenticado).
 - Login social (Google, GitHub, etc.).
 - Página de perfil com edição de dados, avatar ou bio.
 - Grupos/permissões além do `is_staff`/`is_superuser` que o admin já usa.
-- Proteção anti-bot no formulário (captcha, honeypot, rate limiting) — a
-  auditoria de segurança prevista no roadmap do projeto é o momento certo
-  para revisar isso de forma abrangente, não esta spec isoladamente.
+- Proteção anti-bot no formulário (captcha, honeypot, rate limiting): tratada
+  de forma abrangente nas specs 006 (limitação de taxa) e 007 (honeypot e
+  time-trap), não nesta spec isoladamente.
 
 ## Personas
 

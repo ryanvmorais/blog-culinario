@@ -54,8 +54,8 @@ repositório e roda localmente.
   pelo login normal. O caminho passou a ser configurável pelo `ADMIN_URL` na spec 011
   (RF-14, 2026-11-16), sem mudar o que esta spec entrega.
 - Apagar ou bloquear comentários e contas que já existem no banco.
-- Hospedagem, domínio e descoberta (`robots.txt`, `sitemap.xml`): ficam para specs
-  próprias.
+- Hospedagem, domínio e descoberta (`robots.txt`, `sitemap.xml`): specs 010 e
+  011.
 
 ## Personas
 
