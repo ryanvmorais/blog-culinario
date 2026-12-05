@@ -47,6 +47,7 @@ qual as specs 001 em diante iriam construir.
 - Deploy em produção — planejado para o PythonAnywhere, mas só quando o
   blog estiver funcionalmente pronto (decisão registrada nesta mesma
   fase, não executada aqui).
+  **Superseded by** 011-hospedagem (deploy na Railway).
 
 ## Personas
 

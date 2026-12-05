@@ -28,7 +28,7 @@ origin: concepção
 
 ## Etapa 4 — Testes
 
-- [x] `usuarios/tests.py`: `cache.clear()` isolando os testes; 5 tentativas de login incorretas seguidas de uma 6ª bloqueada com a mensagem de limite (sem tocar o `AuthenticationForm`); dois IPs (`REMOTE_ADDR` diferente) não compartilham o contador; expiração da janela testada diretamente em `limite_excedido()` (janela curta + `time.sleep`, já que a janela real do login é longa demais para esperar num teste). — RF-01, RF-03
+- [x] `usuarios/tests.py`: `cache.clear()` isolando os testes; 5 tentativas de login incorretas seguidas de uma 6ª bloqueada com a mensagem de limite (sem tocar o `AuthenticationForm`); dois IPs (`REMOTE_ADDR` diferente) não compartilham o contador; expiração da janela testada diretamente em `limite_excedido()` (janela curta + `time.sleep`, já que a janela real do login é longa demais para esperar num teste; hoje `monkeypatch` em `time.time`, sem esperar, PR #99). — RF-01, RF-03
 - [x] `receitas/tests.py`: mesmo padrão para comentário — 5 criados seguidos de um 6º bloqueado (não persiste no banco); dois IPs não compartilham o contador. — RF-02, RF-03
 - [x] Portão de qualidade completo: `uv run ruff check . && uv run black --check . && uv run mypy . && uv run pytest` — **62 passed**; `manage.py check` sem issues.
 
