@@ -2,10 +2,11 @@
 Testes de que o repositório fala com quem o clonou, não com o mantenedor.
 
 Tudo o que é versionado é lido por quem clona o projeto: o nome do mantenedor
-fica restrito à autoria (``LICENSE``), e o ``CLAUDE.md`` descreve o projeto sem
-apontar para skills ou pastas pessoais que só existem na máquina de quem o
-escreveu. Os testes varrem o texto dos arquivos versionados e falham quando uma
-dessas referências volta.
+fica restrito à autoria (``LICENSE``); o ``CLAUDE.md`` e as specs descrevem o
+projeto sem apontar para skills pessoais; e nenhum arquivo cita pasta que só
+existe na máquina de quem o escreveu nem link de sessão do Claude. Os testes
+varrem o texto dos arquivos versionados e falham quando uma dessas referências
+volta.
 
 Estratégia de isolamento: só a lista de arquivos do Git (``git ls-files``) e o
 texto deles são lidos, sem banco nem cliente HTTP. Sem o Git instalado ou fora
@@ -36,13 +37,29 @@ NOME = re.compile(r"\bRyan\b")
 # testar a regra.
 COM_NOME_PERMITIDO = {"LICENSE", "nucleo/test_impessoalidade.py"}
 
-# Skill pessoal ("/idioma", "/spec"...) ou a pasta de configuração do Claude da
-# máquina do mantenedor. O lookbehind evita casar caminhos como "docs/stack.md".
+# Comando de skill pessoal ("/idioma", "/spec"...). As famílias ("auditoria-",
+# "atualizar-") vão por padrão, para a skill nova da família já cair aqui. O
+# lookbehind evita casar caminhos como "docs/stack.md".
 PESSOAL = re.compile(
     r"(?<![\w./-])/(?:idioma|spec|estilo-arquivos|fechar-sessao|atualizar-[a-z]+"
-    r"|revisar-dependabot|nova-interface|stack|novo-projeto|qualidade-python"
-    r"|auditoria-[a-z]+|limpar-branches|preparar-release)\b|~/\.claude"
+    r"|revisar-dependabot|nova-interface|stack|novo-projeto|qualidade(?:-python)?"
+    r"|auditoria-[a-z]+|limpar-branches|preparar-release|enxugar-memoria)\b"
 )
+
+# Onde o PESSOAL vale: os textos para quem contribui com o Claude e as specs.
+COM_SKILL_VEDADA = ("CLAUDE.md", ".claude/", "specs/")
+
+# Pasta ou documento que só existe na máquina do mantenedor, e o link de uma
+# sessão do Claude. Um caminho de exemplo ("C:\Users\voce", "/home/app") passa.
+SO_NA_MAQUINA = re.compile(
+    r"CLAUDE\.md global|regra global|~[/\\]\.claude\b"
+    r"|[A-Za-z]:[/\\]+Users[/\\]+ryanv\b|/home/ryan[a-z]*\b|orientacoes-pessoais"
+    r"|claude\.ai/(?:code/)?artifacts?/",
+    re.IGNORECASE,
+)
+
+# Este arquivo cita os padrões para testá-los.
+COM_MAQUINA_PERMITIDA = {"nucleo/test_impessoalidade.py"}
 
 
 # -----------------------------------------------------------------------------
@@ -101,13 +118,14 @@ def versionados() -> dict[str, str]:
         "rode a /stack",
         "pela /novo-projeto",
         "rode /qualidade-python",
+        "rode a /qualidade",
         "rode /auditoria-testes",
         "rode /limpar-branches",
         "pela /preparar-release",
-        "em ~/.claude/regras",
+        "rode /enxugar-memoria",
     ],
 )
-def test_padrao_pessoal_acusa_cada_skill_e_a_pasta(texto: str) -> None:
+def test_padrao_pessoal_acusa_cada_skill(texto: str) -> None:
     assert PESSOAL.search(texto)
 
 
@@ -124,6 +142,38 @@ def test_padrao_pessoal_acusa_cada_skill_e_a_pasta(texto: str) -> None:
 )
 def test_padrao_pessoal_deixa_passar_caminho_do_projeto(texto: str) -> None:
     assert not PESSOAL.search(texto)
+
+
+@pytest.mark.parametrize(
+    "texto",
+    [
+        "veja o CLAUDE.md global",
+        "pela regra global",
+        "em ~/.claude/regras",
+        r"em C:\Users\ryanv\Documents",
+        "em c:/users/ryanv/Documents",
+        "em /home/ryan/repos",
+        "a pasta orientacoes-pessoais/blog",
+        "https://claude.ai/artifacts/abc",
+        "https://claude.ai/code/artifact/abc",
+    ],
+)
+def test_padrao_da_maquina_acusa_cada_caminho_e_o_link(texto: str) -> None:
+    assert SO_NA_MAQUINA.search(texto)
+
+
+@pytest.mark.parametrize(
+    "texto",
+    [
+        "o arquivo .claude/settings.json",
+        r"em C:\Users\voce\projeto",
+        "em /home/app/blog",
+        "o CLAUDE.md do projeto",
+        "https://claude.ai/",
+    ],
+)
+def test_padrao_da_maquina_deixa_passar_caminho_de_exemplo(texto: str) -> None:
+    assert not SO_NA_MAQUINA.search(texto)
 
 
 def test_padrao_do_nome_acusa_so_a_palavra_inteira() -> None:
@@ -143,6 +193,7 @@ def test_a_varredura_enxerga_os_arquivos_do_projeto(
     """Guarda contra uma lista vazia, que deixaria os outros testes passarem à toa."""
     assert "README.md" in versionados
     assert "CLAUDE.md" in versionados
+    assert any(caminho.startswith("specs/") for caminho in versionados)
 
 
 def test_o_nome_do_mantenedor_so_aparece_na_autoria(
@@ -157,14 +208,25 @@ def test_o_nome_do_mantenedor_so_aparece_na_autoria(
     assert com_nome == []
 
 
-def test_o_claude_md_nao_aponta_para_skills_pessoais(
+def test_claude_md_e_specs_nao_apontam_para_skills_pessoais(
     versionados: dict[str, str],
 ) -> None:
-    """O ``CLAUDE.md`` descreve o projeto sem apontar para skills pessoais."""
+    """O ``CLAUDE.md``, o ``.claude/`` e as specs não citam skill pessoal."""
     pessoais = sorted(
         caminho
         for caminho, texto in versionados.items()
-        if (caminho == "CLAUDE.md" or caminho.startswith(".claude/"))
-        and PESSOAL.search(texto)
+        if caminho.startswith(COM_SKILL_VEDADA) and PESSOAL.search(texto)
     )
     assert pessoais == []
+
+
+def test_nenhum_arquivo_cita_a_maquina_ou_a_sessao(
+    versionados: dict[str, str],
+) -> None:
+    """Nenhum arquivo cita pasta da máquina do mantenedor nem link de sessão."""
+    com_maquina = sorted(
+        caminho
+        for caminho, texto in versionados.items()
+        if caminho not in COM_MAQUINA_PERMITIDA and SO_NA_MAQUINA.search(texto)
+    )
+    assert com_maquina == []
