@@ -44,6 +44,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* text-wrap: pretty evita a palavra sozinha na última linha de títulos,
+   parágrafos e itens de lista, sem mexer no texto; no celular, os títulos
+   usam balance (seção 10). */
 h1,
 h2,
 h3,
@@ -52,6 +55,7 @@ h4 {
   font-family: var(--fonte-titulo);
   line-height: var(--altura-linha-titulo);
   color: var(--cor-texto);
+  text-wrap: pretty;
 }
 
 h1 {
@@ -69,6 +73,7 @@ h3 {
 p {
   margin: 0 0 var(--espaco-4);
   max-width: 68ch; /* linha de leitura confortável em textos longos de receita */
+  text-wrap: pretty;
 }
 
 a {
@@ -93,6 +98,10 @@ img {
 ul,
 ol {
   padding-left: 1.25em;
+}
+
+li {
+  text-wrap: pretty;
 }
 
 
@@ -204,6 +213,16 @@ ol {
 
 .navbar__links a:hover {
   color: var(--cor-primaria);
+}
+
+/* A página atual: cor e sublinhado. O negrito do painel do celular empurraria
+   os links a cada troca de página, a cor sozinha é igual ao hover, e o
+   sublinhado continua visível no alto contraste do Windows. */
+.navbar__links a[aria-current="page"] {
+  color: var(--cor-primaria);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .navbar__painel,
@@ -1246,9 +1265,11 @@ a.navbar__acao:hover {
     padding-inline: var(--espaco-6);
   }
 
+  /* No painel, a página atual vai em negrito no lugar do sublinhado da barra. */
   .navbar__links a[aria-current="page"] {
     color: var(--cor-primaria);
     font-weight: 700;
+    text-decoration: none;
   }
 
   .navbar__conta {
@@ -1311,6 +1332,15 @@ a.navbar__acao:hover {
 
   .rodape__sobre {
     grid-column: 1 / -1;
+  }
+
+  /* Na coluna estreita, balance divide o título em linhas de largura parecida;
+     no desktop ele encurtaria o título e abriria um branco à direita. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
   }
 }
 
