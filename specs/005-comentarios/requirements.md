@@ -35,13 +35,10 @@ admin.
 - Respostas aninhadas (threading/replies a um comentário).
 - Edição ou exclusão de comentário pelo próprio autor.
 - Curtidas/reações em comentário.
-- Notificação por email de novo comentário — depende da infraestrutura
-  de email real que ainda não existe (ver `docs/stack.md` e a decisão
-  registrada de que isso é "adiado até ter infra", não descartado).
-- Proteção anti-spam além de exigir login (rate limiting, captcha) — fica
-  para a auditoria de segurança do roadmap do projeto.
-- Paginação de comentários — assume-se volume pequeno por receita neste
-  momento; pode virar uma melhoria futura se necessário.
+- Notificação por email de novo comentário: o blog não envia e-mail.
+- Proteção anti-spam além de exigir login (rate limiting, captcha): tratada
+  nas specs 006 e 007.
+- Paginação de comentários: assume-se volume pequeno por receita.
 
 ## Personas
 

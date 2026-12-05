@@ -60,9 +60,9 @@ class CategoriaQuerySet(models.QuerySet["Categoria"]):
 
 ## Componentes
 
-### Protótipo validado
+### Disposição validada
 
-O desenho foi validado num protótipo navegável, com o CSS e os tokens do projeto e as
+O desenho foi validado antes da implementação, com o CSS e os tokens do projeto e as
 receitas da demonstração, a 390 e a 1280 px. Disposição de cada parte:
 
 ```text
@@ -400,8 +400,8 @@ RF-17):
 - **Navegador real** (Chrome, banco descartável com o `semear_dados_demo`): medidas de desenho
   (`auditar_proporcoes.py`) na home, na listagem e numa receita, a 390 e 1280 px, sem achado
   (rótulo no centro, fonte e altura dos botões). Capturas da home nos dois temas conferidas contra
-  o protótipo. Menu a 390 px, nos dois temas: ao abrir, `aria-expanded="true"`, foco em "Início",
-  `<main>` inerte e véu visível; o Esc fecha, devolve o foco ao botão e tira o `inert`.
+  a disposição validada. Menu a 390 px, nos dois temas: ao abrir, `aria-expanded="true"`,
+  foco em "Início", `<main>` inerte e véu visível; o Esc fecha, devolve o foco ao botão e tira o `inert`.
 - **axe-core 4.14.0** (MPL-2.0, `axe.min.js` com SHA-256 `20c09fe1…cc46e878`): zero violações na
   home, na listagem e numa receita, a 390 e 1280 px, nos temas claro e escuro, e na home a 390 px
   com o menu aberto, nos dois temas. Nenhuma página rola de lado; cada uma tem um `h1` e nenhum
@@ -455,7 +455,7 @@ Nenhum campo, nenhuma migration (RNF-07). `TrechoDoPreparo` é uma dataclass só
 
 ### Componentes do adendo
 
-#### Protótipo validado do adendo
+#### Disposição validada do adendo
 
 Validado a 390 e 1280 px com o HTML e o CSS do blog, antes do adendo:
 
@@ -730,7 +730,7 @@ ou token muda.
 
 ### Componentes do adendo 2
 
-#### Protótipo validado do adendo 2
+#### Disposição validada do adendo 2
 
 Validado a 390 e 1280 px com o HTML e o CSS do blog, antes do adendo 2:
 
@@ -853,14 +853,14 @@ Nenhum.
 - **Suíte:** 481 testes, 3 pulados (`usuarios/test_paginas_de_acesso.py` novo e 3 testes novos
   em `nucleo/test_interface.py`, um deles com os cinco templates de erro).
   `makemigrations --check`: nenhuma migration.
-- **Frase da senha:** o protótipo dizia "parecidas com o seu usuário"; o texto final acrescenta "ou
-  e-mail", porque o `UserAttributeSimilarityValidator` também compara a senha com o e-mail.
+- **Frase da senha:** o desenho validado dizia "parecidas com o seu usuário"; o texto final
+  acrescenta "ou e-mail", porque o `UserAttributeSimilarityValidator` também compara a senha com o e-mail.
 - **Navegador real** (Chrome, banco descartável com o `semear_dados_demo` e o modo demonstração):
   Entrar, Cadastro e as cinco páginas de erro a 390 e 1280 px, nos dois temas, sem rolagem
   lateral, com um `h1`, sem pulo de nível nos títulos, sem campo sem rótulo e sem alvo de toque
   menor que 24 px. As páginas de erro medem a altura exata da janela (844 px no celular, 800 px no
   desktop): o rodapé encosta no fim. Capturas a 360, 390, 430 e 1280 px e com os erros do
-  Cadastro e do Entrar à vista, conferidas contra o protótipo validado.
+  Cadastro e do Entrar à vista, conferidas contra a disposição validada.
 - **axe-core 4.14.0** (mesmo SHA-256 da spec): zero violações nas 28 combinações (7 páginas, 2
   larguras, 2 temas).
 - **Medidas de desenho** (`auditar_proporcoes.py`): nenhum achado nas 7 páginas, a 390 e 1280 px.

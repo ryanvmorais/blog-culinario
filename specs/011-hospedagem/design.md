@@ -208,8 +208,8 @@ SILENCED_SYSTEM_CHECKS = ["mail.E001"]
 
 ### `blog_culinario/cache.py`
 
-`CacheArquivoAtomico(FileBasedCache)`, no molde do backend de mesmo nome do projeto
-irmão `portfolio-dinamico`. Uma trava exclusiva de arquivo (`django.core.files.locks`,
+`CacheArquivoAtomico(FileBasedCache)`, que torna atômicos o `add()` e o `incr()` do
+backend de arquivo do Django. Uma trava exclusiva de arquivo (`django.core.files.locks`,
 `LOCK_EX`) num arquivo `reserva.lock` da pasta do cache, fora do padrão `*.djcache`
 (o `_cull()` e o `clear()` não a apagam). Valem entre threads e entre os processos do
 gunicorn.
@@ -370,8 +370,7 @@ veio pela Cloudflare e não recebe página do blog.
 **Porquê.** O Railpack já detecta o Python pelo `.python-version` e o uv pelo
 `uv.lock`; o arquivo só fixa os comandos, com esquema validável. O Dockerfile traria
 imagem base, instalação do uv e cache de camadas para manter à mão. O painel deixaria a
-receita fora do repositório, onde quem clona não a vê. É também a receita do projeto
-irmão `portfolio-dinamico`, já no ar.
+receita fora do repositório, onde quem clona não a vê.
 **Trade-off.** O arquivo só serve ao Railpack. Em outra plataforma, os comandos são os
 mesmos, no formato dela.
 
@@ -527,14 +526,14 @@ arquivo em `static/js/`.
 `prod.py`, com o `includeSubDomains` que já existia, só na Etapa 7, depois de conferir
 de fora que todo o site responde em HTTPS.
 **Alternativas.** (a) Manter 1 semana sem preload; (b) 1 ano desde o primeiro deploy.
-**Porquê.** O domínio principal já envia 1 ano com `includeSubDomains` e `preload`,
-então o subdomínio do blog já é só HTTPS para quem o visitou; (a) só deixaria o
-`security.W021` no `check --deploy` e o cabeçalho do blog mais fraco que o do
-domínio. (b) prenderia o navegador ao HTTPS por um ano antes de saber se o
+**Porquê.** O blog é publicado num subdomínio, e o domínio pai já envia 1 ano com
+`includeSubDomains` e `preload`: o subdomínio já é só HTTPS para quem visitou o pai;
+(a) só deixaria o `security.W021` no `check --deploy` e o cabeçalho do blog mais fraco
+que o do domínio. (b) prenderia o navegador ao HTTPS por um ano antes de saber se o
 certificado e o redirect funcionam no ar.
 **Trade-off.** Voltar a servir HTTP no subdomínio deixa de ser possível por um ano
 para quem já recebeu o cabeçalho. O `preload` sozinho não inscreve nada: a lista
-dos navegadores é pedida pelo domínio principal.
+dos navegadores é pedida pelo domínio pai.
 
 ## Impacto no código existente
 

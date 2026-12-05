@@ -40,8 +40,8 @@ completa, mas não mostra onde está nenhuma parte dela. E no celular o menu abe
 o ícone por um X, e a página continua visível logo abaixo do último link, como se fosse
 parte do menu.
 
-O desenho foi validado num protótipo navegável a 390 e 1280 px, com as receitas da
-demonstração, antes desta spec. Esta spec substitui, quando concluída: spec 002, RF-06
+O desenho foi validado a 390 e 1280 px, com as receitas da demonstração, antes desta
+spec (disposição no `design.md`). Esta spec substitui, quando concluída: spec 002, RF-06
 (primeiro cenário, "até 3 receitas"); spec 008, RF-01 (terceiro cenário, o botão secundário
 da abertura).
 
@@ -439,8 +439,8 @@ desenho de antes, e a diferença aparece logo no clique seguinte:
   rodapé e dos cartões. A busca tem o campo na largura toda e o rótulo cinza e pequeno, e
   destoa da busca da home.
 
-O desenho foi validado num protótipo a 390 e 1280 px, com o HTML e o CSS do blog, antes deste
-adendo.
+O desenho foi validado a 390 e 1280 px, com o HTML e o CSS do blog, antes deste adendo
+(disposição no `design.md`).
 
 **Objetivos do adendo.**
 
@@ -700,8 +700,8 @@ erro ficaram com o desenho da spec 008:
 - **Páginas de erro.** O conteúdo é curto e o rodapé para logo abaixo dele, com fundo vazio até o
   fim da janela.
 
-O desenho foi validado num protótipo a 390 e 1280 px, com o HTML e o CSS do blog, antes deste
-adendo 2.
+O desenho foi validado a 390 e 1280 px, com o HTML e o CSS do blog, antes deste adendo 2
+(disposição no `design.md`).
 
 **Objetivos do adendo 2.**
 
@@ -859,8 +859,8 @@ visual, e em Entrar e em Cadastro o menu não marca nenhuma página.
 
 **Decisões resolvidas do adendo 3:**
 
-1. **Adendo à 012, sem protótipo** (decisão do mantenedor, 2026-12-05): a mudança estende a
-   marca que a 012 já desenhou, sem elemento novo.
+1. **Adendo à 012, sem nova validação de desenho** (decisão do mantenedor, 2026-12-05): a
+   mudança estende a marca que a 012 já desenhou, sem elemento novo.
 2. **No painel, sublinhado em vez de negrito** (decisão de projeto, 2026-12-05): os botões da
    conta já têm peso 600, e o 700 dos links mal se distinguiria; o sublinhado é o mesmo da barra
    e continua visível no alto contraste do Windows.

@@ -267,8 +267,8 @@ URL_PUBLICA = normalizar_url_publica(env.str("URL_PUBLICA", default=""))
 # Email
 # ---------------------------------------------------------------------------
 
-# Console por padrão (nenhum requisito ainda envia email de verdade). Um
-# projeto futuro com SMTP real sobrescreve isto em settings/prod.py.
+# Console por padrão: o blog não envia e-mail. Uma funcionalidade que passe a
+# enviar configura o SMTP em settings/prod.py.
 MAILERS = {
     "default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"},
 }
