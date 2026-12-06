@@ -64,7 +64,9 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["blog_culinario", "nucleo", "receitas", "usuarios"]
+# "auditoria_severidade" é o módulo de scripts/, importado pelos testes: fora do `src` do
+# ruff, sem isto ele seria ordenado como biblioteca de terceiros.
+known-first-party = ["auditoria_severidade", "blog_culinario", "nucleo", "receitas", "usuarios"]
 
 [tool.ruff.lint.pydocstyle]
 # Seções no estilo Google (`Args:`, `Returns:`, `Raises:`), como nas docstrings.
@@ -81,6 +83,9 @@ extend-exclude = "migrations/"
 python_version = "3.12"
 plugins = ["mypy_django_plugin.main"]
 exclude = ["migrations/"]
+# O filtro de severidade da auditoria (scripts/) é importado pelos testes: o mypy o acha
+# aqui e o confere junto, sem a pasta virar pacote.
+mypy_path = "scripts"
 
 [tool.django-stubs]
 django_settings_module = "blog_culinario.settings.dev"
@@ -93,3 +98,6 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "blog_culinario.settings.dev"
 python_files = ["tests.py", "test_*.py"]
+# Os testes do filtro de severidade da auditoria importam o módulo de scripts/ da pasta
+# dele, sem a tornar um pacote.
+pythonpath = ["scripts"]
