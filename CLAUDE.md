@@ -179,7 +179,8 @@ por clone com `git config core.hooksPath .githooks`; nunca pule com `--no-verify
 push na `main`. O `.github/workflows/pip-audit.yml` audita o `uv.lock` com
 `pip-audit` toda segunda, 09:00 de São Paulo (e à mão): o CI só roda em PR, e o Dependabot nem sempre
 abre PR de correção. O relatório dele passa por `scripts/auditoria_severidade.py`, que só reprova em
-severidade alta, crítica ou desconhecida (baixa e moderada saem no log). O `.github/workflows/codeql.yml` roda o CodeQL (Python, JavaScript e os
+severidade alta, crítica ou desconhecida (baixa e moderada saem no log).
+O `.github/workflows/codeql.yml` roda o CodeQL (Python, JavaScript e os
 próprios workflows) em PR, na `main` e aos domingos; os alertas ficam na aba Security. É workflow
 do repositório, não o "default setup" do GitHub, que fica desligado: o GitHub não aceita os dois
 ao mesmo tempo.
