@@ -82,6 +82,7 @@ em `static/fonts/`. Em produção, o `railpack.json` sobe tudo sempre com o
 | CSS, cores, componentes | `static/css/tokens.css` e o catálogo `docs/design-system.html`, que abre direto no navegador com o CSS do site |
 | Dados do Lighthouse CI | o comando `semear_dados_demo` e [docs/referencia/lighthouse-ci.md](docs/referencia/lighthouse-ci.md) |
 | Testes | `conftest.py`: cache e mídia em pasta temporária e hash de senha MD5 (o PBKDF2 real é conferido no `nucleo/test_hospedagem.py`) |
+| Auditoria de CVEs do lock | `scripts/auditoria_severidade.py` (só biblioteca-padrão), `nucleo/test_auditoria_severidade.py` e a guarda em `nucleo/test_workflows.py`; o `pip-audit.yml` o chama |
 | Stack e o porquê de cada peça | [docs/stack.md](docs/stack.md) |
 
 Cada app novo do domínio segue o padrão de `nucleo`: `views.py` com funções
@@ -177,7 +178,9 @@ por clone com `git config core.hooksPath .githooks`; nunca pule com `--no-verify
 `.gitattributes` o mantém em LF. O CI (`.github/workflows/ci.yml`) roda a mesma sequência em todo PR e em todo
 push na `main`. O `.github/workflows/pip-audit.yml` audita o `uv.lock` com
 `pip-audit` toda segunda, 09:00 de São Paulo (e à mão): o CI só roda em PR, e o Dependabot nem sempre
-abre PR de correção. O `.github/workflows/codeql.yml` roda o CodeQL (Python, JavaScript e os
+abre PR de correção. O relatório dele passa por `scripts/auditoria_severidade.py`, que só reprova em
+severidade alta, crítica ou desconhecida (baixa e moderada saem no log).
+O `.github/workflows/codeql.yml` roda o CodeQL (Python, JavaScript e os
 próprios workflows) em PR, na `main` e aos domingos; os alertas ficam na aba Security. É workflow
 do repositório, não o "default setup" do GitHub, que fica desligado: o GitHub não aceita os dois
 ao mesmo tempo.
