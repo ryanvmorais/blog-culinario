@@ -234,7 +234,11 @@ def test_consulta_trata_404_como_desconhecido_e_propaga_o_resto(
 ) -> None:
     def urlopen(url: str, timeout: int) -> io.BytesIO:
         raise urllib.error.HTTPError(
-            url, codigo, "erro", {}, None  # type: ignore[arg-type]
+            url,
+            codigo,
+            "erro",
+            {},  # type: ignore[arg-type]
+            None,
         )
 
     monkeypatch.setattr("urllib.request.urlopen", urlopen)
