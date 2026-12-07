@@ -12,7 +12,7 @@ para manter o foco em Django. Deploy na Railway, atrás da Cloudflare: receita
 de build em `railpack.json` e configurações em `blog_culinario/settings/prod.py`
 (spec 011).
 
-> **Python 3.12 é o piso (`requires-python = ">=3.12"`):** é o mínimo do Django 6.1. O `.python-version` fixa o 3.12 no desenvolvimento, o CI testa do 3.12 ao 3.15 (matriz) e `ruff`, `black` e `mypy` apontam para o 3.12: não use sintaxe exclusiva de versão mais nova (ex.: `except A, B:` sem parênteses, do 3.14).
+> **Python 3.12 é o piso (`requires-python = ">=3.12"`):** é o mínimo do Django 6.1. O `.python-version` fixa o 3.12 no desenvolvimento, o CI testa do 3.12 ao 3.15 (matriz) e `ruff` e `mypy` apontam para o 3.12: não use sintaxe exclusiva de versão mais nova (ex.: `except A, B:` sem parênteses, do 3.14).
 
 ## Comandos comuns
 
@@ -38,7 +38,7 @@ uv run python manage.py criar_conta_demonstracao
 
 # Portão de qualidade (nesta ordem)
 uv run ruff check .
-uv run black --check .
+uv run ruff format --check .
 uv run mypy .
 uv run pytest
 
@@ -172,7 +172,7 @@ Regras que a auditoria de interface de 18/10/2026 deixou, guardadas por
 
 ## Qualidade e automação
 
-Sequência do portão: `ruff check` → `black --check` → `mypy` → `pytest`. O
+Sequência do portão: `ruff check` → `ruff format --check` → `mypy` → `pytest`. O
 `.githooks/pre-commit` a roda só verificando e aborta o commit na primeira falha (ative uma vez
 por clone com `git config core.hooksPath .githooks`; nunca pule com `--no-verify`); o
 `.gitattributes` o mantém em LF. O CI (`.github/workflows/ci.yml`) roda a mesma sequência em todo PR e em todo

@@ -6,7 +6,7 @@
 #                        prod   servidor de produção (gunicorn), instalado
 #                               pela receita de build (railpack.json)
 #   [dependency-groups]  dev    lint / tipos / testes
-#   [tool.*]             ruff, black, mypy, pytest
+#   [tool.*]             ruff (lint e formato), mypy, pytest
 #
 # Versões exatas de todo o grafo ficam fixadas no uv.lock (`uv lock`); as
 # linhas aqui são só o piso mínimo.
@@ -33,7 +33,6 @@ prod = [
 
 [dependency-groups]
 dev = [
-    "black>=26.10.1",
     "django-stubs>=6.1.2",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
@@ -72,15 +71,10 @@ known-first-party = ["auditoria_severidade", "blog_culinario", "nucleo", "receit
 # Seções no estilo Google (`Args:`, `Returns:`, `Raises:`), como nas docstrings.
 convention = "google"
 
+# --- Formatação (ruff format) ------------------------------------------------
 [tool.ruff.format]
 # O Markdown fica como foi escrito: os blocos de código das specs são esboços de leitura.
 exclude = ["*.md"]
-
-# --- Formatador (black) ------------------------------------------------------
-[tool.black]
-line-length = 88
-target-version = ["py312"]
-extend-exclude = "migrations/"
 
 # --- Type checker (mypy + django-stubs) --------------------------------------
 [tool.mypy]

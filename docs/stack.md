@@ -29,9 +29,9 @@ educacional de Python/Django); não havia alternativa em avaliação.
 
 **Qual versão:** o piso é o 3.12, o mínimo que o Django 6.1 aceita; o
 `.python-version` fixa o 3.12, e é ele que a Railway usa no deploy. O CI
-roda o projeto em todas as versões que o Django 6.1 aceita, do 3.12 ao 3.15, e o `ruff`, o
-`black` e o `mypy` apontam para o 3.12, para o próprio lint barrar sintaxe que o
-piso não tem.
+roda o projeto em todas as versões que o Django 6.1 aceita, do 3.12 ao 3.15, e o `ruff` e o
+`mypy` apontam para o 3.12, para o próprio lint barrar sintaxe que o piso não
+tem.
 
 **O que estudar:** type hints modernos (`X | None`, `list[str]`), f-strings,
 compreensões de lista/dict, o módulo `pathlib`.
@@ -194,30 +194,25 @@ do ecossistema Python.
 
 ### ruff
 
-**O que é/faz:** lint (erros de estilo, imports não usados, bugs comuns) e
-organização de imports — substitui flake8 + isort + pyupgrade numa ferramenta
-só. Também confere a forma das docstrings (regras `D`, convenção Google, resumo na
-segunda linha); docstring ausente ainda não barra o portão.
+**O que é/faz:** lint (erros de estilo, imports não usados, bugs comuns),
+organização de imports e formatação do código (`ruff format`). Substitui
+flake8 + isort + pyupgrade + black numa ferramenta só. Também confere a forma
+das docstrings (regras `D`, convenção Google, resumo na segunda linha);
+docstring ausente ainda não barra o portão.
 
 **Por que esta:** é ordens de magnitude mais rápida que as alternativas
-tradicionais e cobre o mesmo conjunto de regras com uma configuração só.
+tradicionais e cobre o mesmo conjunto de regras com uma configuração só. Lint e
+formato vivem no mesmo `pyproject.toml`, há uma dependência de dev a menos e o
+hook e o CI ficam mais rápidos. O formatador não toca no Markdown
+(`exclude = ["*.md"]`): os blocos de código das specs são esboços de leitura,
+não código a padronizar.
 
 **O que estudar:** `ruff check .`, `ruff check --fix`, a leitura de um código de
-regra (`E501`, `F401`) no `pyproject.toml`.
+regra (`E501`, `F401`) no `pyproject.toml`; `ruff format --check .` (só relata)
+vs `ruff format .` (aplica).
 
-**Docs:** [Documentação oficial](https://docs.astral.sh/ruff/)
-
-### black
-
-**O que é/faz:** formata o código automaticamente — não há debate de estilo, o
-formatador decide.
-
-**Por que este:** é o formatador Python de fato mais adotado, não-configurável de
-propósito (evita brigas de estilo em equipe/comunidade).
-
-**O que estudar:** `black --check .` (só relata) vs `black .` (aplica).
-
-**Docs:** [Documentação oficial](https://black.readthedocs.io/)
+**Docs:** [Documentação oficial](https://docs.astral.sh/ruff/) e do
+[formatador](https://docs.astral.sh/ruff/formatter/)
 
 ### mypy + django-stubs
 
@@ -243,7 +238,7 @@ faz, como ler um erro `[import-untyped]`/`[arg-type]`.
 | `django.contrib.humanize` | Filtros de template (`timesince`, `intcomma`) nas páginas de receita. |
 | WhiteNoise (dev) | Também ativo em desenvolvimento — evita duas configurações de estático divergentes. |
 | `static/js/interacoes.js` | JS puro, sem framework nem build, carregado com `defer` no `base.html`. Hoje cuida do menu mobile (teclado, `aria-expanded`, Esc, clique fora e Tab no último item de volta ao X). |
-| GitHub Actions | `ci.yml` roda o portão de qualidade (ruff, black, mypy, pytest) em todo PR e em todo push na `main`, numa matriz do Python 3.12 (o piso) ao 3.15. |
+| GitHub Actions | `ci.yml` roda o portão de qualidade (ruff check, ruff format, mypy, pytest) em todo PR e em todo push na `main`, numa matriz do Python 3.12 (o piso) ao 3.15. |
 | Dependabot | `.github/dependabot.yml` abre PRs de atualização para o `uv` e para as próprias Actions; os PRs são revisados, não mergeados sozinhos. |
 | pip-audit | `pip-audit.yml` audita o `uv.lock` atrás de CVEs toda segunda, 09:00 de São Paulo (e sob demanda): o CI só roda em PR e o Dependabot nem sempre abre PR de correção. O relatório passa por `scripts/auditoria_severidade.py`, que só reprova em severidade alta, crítica ou desconhecida (busca a severidade no OSV); baixa e moderada saem no log. |
 | CodeQL | `codeql.yml` roda o code scanning do GitHub (Python, JavaScript e os próprios workflows, sem build) em todo PR, em todo push na `main` e aos domingos; os alertas aparecem na aba Security. Fica no repositório, e não no "default setup", para o runner e as versões serem fixos como nos outros workflows. Estudar primeiro: o `codeql.yml` e a aba Security → Code scanning. |
