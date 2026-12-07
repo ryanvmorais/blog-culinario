@@ -1,5 +1,5 @@
-# CI — espelha o portão de qualidade local (ruff -> black -> mypy -> pytest,
-# ver "Qualidade e testes" no README). Roda em todo push/PR para pegar regressão
+# CI — espelha o portão de qualidade local (ruff check -> ruff format -> mypy ->
+# pytest, ver "Qualidade e testes" no README). Roda em todo push/PR para pegar regressão
 # antes do merge.
 #
 # O piso do projeto é o 3.12, o mínimo do Django 6.1. A matriz testa todas as
@@ -52,8 +52,8 @@ jobs:
       - name: Lint (ruff)
         run: uv run ruff check .
 
-      - name: Formatação (black)
-        run: uv run black --check .
+      - name: Formatação (ruff format)
+        run: uv run ruff format --check .
 
       - name: Tipos (mypy)
         run: uv run mypy .

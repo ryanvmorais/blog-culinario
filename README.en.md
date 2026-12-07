@@ -70,7 +70,7 @@ To give you the best learning experience, the project uses the following technol
 | **WhiteNoise** | Serves static files in production without needing Nginx or a CDN. |
 | **Gunicorn** | Production WSGI server, installed only by the build recipe (`railpack.json`). |
 
-The quality tools (Ruff, Black, Mypy and Pytest) are in [Quality and tests](#quality-and-tests). For the reasoning behind each choice (and the alternatives that were discarded), see [docs/stack.md](docs/stack.md).
+The quality tools (Ruff, Mypy and Pytest) are in [Quality and tests](#quality-and-tests). For the reasoning behind each choice (and the alternatives that were discarded), see [docs/stack.md](docs/stack.md).
 
 ---
 
@@ -124,7 +124,7 @@ The project runs an automated test suite (`pytest`) and a quality gate before an
 uv run ruff check .
 
 # Formatting
-uv run black --check .
+uv run ruff format --check .
 
 # Type checking
 uv run mypy .

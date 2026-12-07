@@ -204,9 +204,9 @@ def test_titulos_e_paragrafos_nao_terminam_com_palavra_sozinha() -> None:
     assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "h1,\nh2,\nh3,\nh4")
     assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "p")
     assert "text-wrap: pretty;" in _bloco_css(CSS_BASE, "li")
-    assert re.search(
-        r"h4 \{\s*text-wrap: balance;\s*\}", celular.group(1)
-    ), "títulos sem balance no celular"
+    assert re.search(r"h4 \{\s*text-wrap: balance;\s*\}", celular.group(1)), (
+        "títulos sem balance no celular"
+    )
 
 
 def test_capa_da_receita_reserva_o_espaco_antes_da_foto() -> None:

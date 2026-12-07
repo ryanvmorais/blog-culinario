@@ -70,7 +70,7 @@ Para garantir a melhor experiência de aprendizado, o projeto utiliza as seguint
 | **WhiteNoise** | Serve os arquivos estáticos em produção sem precisar de Nginx ou CDN. |
 | **Gunicorn** | Servidor WSGI de produção, instalado só pela receita de build (`railpack.json`). |
 
-As ferramentas de qualidade (Ruff, Black, Mypy e Pytest) estão em [Qualidade e testes](#qualidade-e-testes). Para o porquê de cada escolha (e as alternativas descartadas), veja [docs/stack.md](docs/stack.md).
+As ferramentas de qualidade (Ruff, Mypy e Pytest) estão em [Qualidade e testes](#qualidade-e-testes). Para o porquê de cada escolha (e as alternativas descartadas), veja [docs/stack.md](docs/stack.md).
 
 ---
 
@@ -124,7 +124,7 @@ O projeto roda uma suíte de testes automatizados (`pytest`) e um portão de qua
 uv run ruff check .
 
 # Formatação
-uv run black --check .
+uv run ruff format --check .
 
 # Checagem de tipos
 uv run mypy .
