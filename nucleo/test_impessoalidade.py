@@ -38,12 +38,13 @@ NOME = re.compile(r"\bRyan\b")
 COM_NOME_PERMITIDO = {"LICENSE", "nucleo/test_impessoalidade.py"}
 
 # Comando de skill pessoal ("/idioma", "/spec"...). As famílias ("auditoria-",
-# "atualizar-") vão por padrão, para a skill nova da família já cair aqui. O
-# lookbehind evita casar caminhos como "docs/stack.md".
+# "atualizar-" e "enxugar-") vão por padrão, para a skill nova da família já cair
+# aqui. O lookbehind evita casar caminhos como "docs/stack.md".
 PESSOAL = re.compile(
     r"(?<![\w./-])/(?:idioma|spec|estilo-arquivos|fechar-sessao|atualizar-[a-z]+"
     r"|revisar-dependabot|nova-interface|stack|novo-projeto|qualidade(?:-python)?"
-    r"|auditoria-[a-z]+|limpar-branches|preparar-release|enxugar-memoria)\b"
+    r"|auditoria-[a-z]+|limpar-branches|preparar-release|retrospectiva"
+    r"|enxugar-[a-z]+)\b"
 )
 
 # Onde o PESSOAL vale: os textos para quem contribui com o Claude e as specs.
@@ -129,7 +130,9 @@ def versionados() -> dict[str, str]:
         "rode /auditoria-testes",
         "rode /limpar-branches",
         "pela /preparar-release",
+        "pela /retrospectiva",
         "rode /enxugar-memoria",
+        "rode /enxugar-skill",
     ],
 )
 def test_padrao_pessoal_acusa_cada_skill(texto: str) -> None:
