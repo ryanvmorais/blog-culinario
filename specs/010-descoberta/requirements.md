@@ -264,9 +264,9 @@ A suíte (`uv run pytest`, sem rede) cobre, com `override_settings` quando preci
 
 ## Adendo (2026-12-25): imagem de compartilhamento
 
-> Status do adendo: concluído (2026-12-25). O texto acima é o aprovado e fica como está; o
-> adendo muda o último critério do RF-03, o não-objetivo da imagem e do `twitter:card` e a
-> decisão resolvida 2. O ícone de tela inicial continua fora.
+> Status do adendo: concluído (2026-12-25). O texto acima é o aprovado em 2026-11-16 e fica
+> como está; o adendo muda o último critério do RF-03, o não-objetivo da imagem e do
+> `twitter:card` e a decisão resolvida 2. O ícone de tela inicial continua fora.
 
 **Contexto.** Sem `og:image`, o link do blog enviado numa conversa ou numa rede social
 aparece só com texto. A decisão 2 deixou a imagem de fora por não haver uma para cada
