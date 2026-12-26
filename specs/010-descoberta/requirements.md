@@ -261,3 +261,29 @@ A suíte (`uv run pytest`, sem rede) cobre, com `override_settings` quando preci
   dias da data do teste (RF-06);
 - o mesmo endereço absoluto em todos os pontos, nunca vindo do `Host` (RNF-03);
 - o `<head>` sem `URL_PUBLICA` igual ao de hoje fora do Open Graph (RF-07).
+
+## Adendo (2026-12-25): imagem de compartilhamento
+
+> Status do adendo: concluído (2026-12-25). O texto acima é o aprovado e fica como está; o
+> adendo muda o último critério do RF-03, o não-objetivo da imagem e do `twitter:card` e a
+> decisão resolvida 2. O ícone de tela inicial continua fora.
+
+**Contexto.** Sem `og:image`, o link do blog enviado numa conversa ou numa rede social
+aparece só com texto. A decisão 2 deixou a imagem de fora por não haver uma para cada
+página. Uma imagem só, a mesma em todas, resolve o cartão.
+
+**Não-objetivo do adendo.** Usar a capa de cada receita como imagem da página dela.
+
+### RF-09 — Imagem no cartão do link
+
+- **Given** `URL_PUBLICA` definida e uma página pública que estende o `base.html`
+  **When** é servida
+  **Then** o `<head>` traz o `og:image` com o endereço inteiro de `static/img/social.png`,
+  a largura, a altura e o texto alternativo dela, e o `twitter:card`
+  `summary_large_image`.
+- **Given** `URL_PUBLICA` vazia
+  **When** qualquer página é servida
+  **Then** não há `og:image` nem `twitter:card`: um endereço relativo não serve à prévia.
+- **Given** uma página de erro
+  **When** é servida
+  **Then** não há `og:image` nem `twitter:card`.

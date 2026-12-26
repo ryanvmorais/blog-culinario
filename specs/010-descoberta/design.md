@@ -356,3 +356,18 @@ Testes de integração com o `Client` do Django, em `nucleo/test_descoberta.py`,
   `# type: ignore[type-arg]` com o motivo, e a assinatura da view usa o tipo genérico
   só na anotação.
 
+## Adendo (2026-12-25): imagem de compartilhamento
+
+> Status do adendo: concluído (2026-12-25). Desenha o RF-09 do adendo do `requirements.md`.
+
+- **Endereço:** o `contexto_descoberta` devolve também `url_imagem_social`, a
+  `url_absoluta` do caminho que o `static()` dá. Em produção, esse caminho leva o hash do
+  arquivo: uma imagem nova ganha outro endereço, e a prévia guardada não a esconde.
+- **`base.html`:** as tags ficam depois das outras `og:*`, dentro de um `{% if %}`. As
+  páginas de erro estendem o `erro.html` e não as recebem.
+- **Arquivo:** `static/img/social.png`, de 1280 × 640 px, é a imagem social do
+  repositório, a de `assets/`.
+- **Alternativa descartada:** a capa da receita na página dela. É um arquivo enviado pelo
+  Admin, com medida e peso variáveis, e pediria uma versão própria para o cartão.
+- **Testes:** `nucleo/test_descoberta.py`, com as páginas públicas, as medidas lidas do
+  PNG, a falta de `URL_PUBLICA` e a página de erro.

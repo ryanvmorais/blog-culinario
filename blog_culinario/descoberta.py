@@ -16,6 +16,7 @@ from django.conf import settings
 from django.contrib.sitemaps import Sitemap
 from django.contrib.sitemaps import views as views_sitemaps
 from django.http import Http404, HttpRequest, HttpResponse
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.encoding import escape_uri_path
 from django.views.decorators.http import require_safe
@@ -39,6 +40,10 @@ _TEXTO_PURO = "text/plain; charset=utf-8"
 # resolvida 3 da spec 010).
 _ROTA_PAGINADA = "receitas:lista"
 
+# A imagem do cartão de um link compartilhado, uma só para o site inteiro
+# (adendo da spec 010).
+_IMAGEM_SOCIAL = "img/social.png"
+
 
 def _pagina_da_lista(request: HttpRequest) -> int:
     """
@@ -60,7 +65,7 @@ def _pagina_da_lista(request: HttpRequest) -> int:
 
 def contexto_descoberta(request: HttpRequest) -> dict[str, str]:
     """
-    Entrega aos templates o endereço canônico da página (ADR-3 da spec 010).
+    Entrega aos templates o endereço canônico e a imagem social (ADR-3 da spec 010).
 
     O caminho vem do pedido e o endereço, de ``URL_PUBLICA``; a query string
     fica de fora, menos o ``page`` da lista. As páginas de erro esvaziam o
@@ -70,14 +75,18 @@ def contexto_descoberta(request: HttpRequest) -> dict[str, str]:
         request (HttpRequest): requisição atual.
 
     Returns:
-        dict[str, str]: ``url_canonica``, vazia sem ``URL_PUBLICA``.
+        dict[str, str]: ``url_canonica`` e ``url_imagem_social``, vazias sem
+        ``URL_PUBLICA``.
     """
     url = url_absoluta(escape_uri_path(request.path))
     if url:
         pagina = _pagina_da_lista(request)
         if pagina > 1:
             url = f"{url}?page={pagina}"
-    return {"url_canonica": url}
+    return {
+        "url_canonica": url,
+        "url_imagem_social": url_absoluta(static(_IMAGEM_SOCIAL)),
+    }
 
 
 # ---------------------------------------------------------------------------

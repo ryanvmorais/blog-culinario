@@ -17,8 +17,10 @@ import html
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
+from pathlib import Path
 
 import pytest
+from django.contrib.staticfiles import finders
 from django.core.exceptions import ImproperlyConfigured
 from django.test import Client, RequestFactory, override_settings
 from django.urls import reverse
@@ -271,9 +273,10 @@ def test_sem_url_publica_a_pagina_2_tambem_fica_sem_canonical(client: Client) ->
 def test_canonical_sai_com_o_caminho_codificado(rf: RequestFactory) -> None:
     pedido = rf.get("/receitas/pão de ló/")
 
-    assert contexto_descoberta(pedido) == {
-        "url_canonica": f"{URL_PUBLICA_TESTE}/receitas/p%C3%A3o%20de%20l%C3%B3/"
-    }
+    assert (
+        contexto_descoberta(pedido)["url_canonica"]
+        == f"{URL_PUBLICA_TESTE}/receitas/p%C3%A3o%20de%20l%C3%B3/"
+    )
 
 
 @pytest.mark.django_db
@@ -296,7 +299,7 @@ def test_403_nao_tem_canonical(rf: RequestFactory) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Open Graph sem imagem (RF-03, RF-07)
+# Open Graph (RF-03, RF-07, RF-09)
 # ---------------------------------------------------------------------------
 
 
@@ -326,6 +329,56 @@ def test_open_graph_repete_titulo_e_descricao(
     assert _meta(pagina, "property", "og:type") == tipo
     assert _meta(pagina, "property", "og:site_name") == "Blog Culinário"
     assert _meta(pagina, "property", "og:locale") == "pt_BR"
+
+
+@pytest.mark.django_db
+@override_settings(URL_PUBLICA=URL_PUBLICA_TESTE)
+@pytest.mark.parametrize("caminho", ["/", "/receitas/", "/usuarios/entrar/", None])
+def test_toda_pagina_publica_tem_a_imagem_social(
+    client: Client, caminho: str | None
+) -> None:
+    if caminho is None:  # detalhe da receita, criada no teste
+        caminho = reverse("receitas:detalhe", kwargs={"slug": _receita().slug})
+
+    pagina = _html(client, caminho)
+
+    endereco = f"{URL_PUBLICA_TESTE}/static/img/social.png"
+    assert _meta(pagina, "property", "og:image") == endereco
+    assert "Blog Culinário" in (_meta(pagina, "property", "og:image:alt") or "")
+    assert _meta(pagina, "name", "twitter:card") == "summary_large_image"
+
+
+@pytest.mark.django_db
+@override_settings(URL_PUBLICA=URL_PUBLICA_TESTE)
+def test_a_imagem_social_tem_as_medidas_declaradas(client: Client) -> None:
+    pagina = _html(client, "/")
+    arquivo = finders.find("img/social.png")
+    assert isinstance(arquivo, str)
+    imagem = Path(arquivo).read_bytes()
+
+    # Num PNG, a largura e a altura são os dois inteiros a partir do byte 16.
+    assert imagem.startswith(b"\x89PNG\r\n\x1a\n")
+    largura, altura = (int.from_bytes(imagem[i : i + 4]) for i in (16, 20))
+    assert _meta(pagina, "property", "og:image:width") == str(largura)
+    assert _meta(pagina, "property", "og:image:height") == str(altura)
+
+
+@pytest.mark.django_db
+@override_settings(URL_PUBLICA="")
+def test_sem_url_publica_nao_ha_imagem_social(client: Client) -> None:
+    pagina = _html(client, "/")
+
+    # Controle: o resto do Open Graph não depende do endereço.
+    assert _meta(pagina, "property", "og:title") == _titulo(pagina)
+    assert "og:image" not in pagina
+    assert "twitter:" not in pagina
+
+
+@pytest.mark.django_db
+@override_settings(URL_PUBLICA=URL_PUBLICA_TESTE)
+def test_a_pagina_de_erro_nao_tem_imagem_social(client: Client) -> None:
+    pagina = _html(client, "/nao-existe/", 404)
+
     assert "og:image" not in pagina
     assert "twitter:" not in pagina
 
