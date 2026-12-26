@@ -32,12 +32,20 @@
         <meta property="og:url" content="{{ url_canonica }}" />
       {% endif %}
     {% endblock %}
-    {# Open Graph sem imagem (spec 010, RF-03). #}
+    {# Open Graph (spec 010, RF-03). #}
     <meta property="og:type" content="{% block og_tipo %}website{% endblock %}" />
     <meta property="og:title" content="{{ titulo_pagina }}" />
     <meta property="og:description" content="{{ descricao_pagina }}" />
     <meta property="og:site_name" content="Blog Culinário" />
     <meta property="og:locale" content="pt_BR" />
+    {# A imagem do cartão pede o endereço inteiro: sem URL_PUBLICA, ela não sai (spec 010, RF-09). #}
+    {% if url_imagem_social %}
+      <meta property="og:image" content="{{ url_imagem_social }}" />
+      <meta property="og:image:width" content="1280" />
+      <meta property="og:image:height" content="640" />
+      <meta property="og:image:alt" content="Blog Culinário, um blog multipáginas educacional em Django. Ao lado, a página inicial com três receitas." />
+      <meta name="twitter:card" content="summary_large_image" />
+    {% endif %}
 
     <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml" />
 
